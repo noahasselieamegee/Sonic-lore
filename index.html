@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071226">
+    <meta name="description" content="A fan-made field guide to Sonic the Hedgehog: the games, the IDW comics, and the stories that connect them.">
+    <title>Sonic Lore — The Blue Blur's Story</title>
+    <style>
+:root {
+  color-scheme: dark;
+  --navy: #071226;
+  --navy-soft: #0c1a31;
+  --blue: #1768f5;
+  --blue-bright: #48a8ff;
+  --gold: #ffc545;
+  --white: #f5f7fb;
+  --muted: #9eabc0;
+  --line: rgba(215, 228, 255, .14);
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; background: var(--navy); color: var(--white); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link:focus { position: fixed; z-index: 20; top: 12px; left: 12px; padding: 12px 16px; background: var(--gold); color: var(--navy); }
+.site-header { position: absolute; z-index: 5; top: 0; left: 0; display: flex; width: 100%; height: 82px; align-items: center; justify-content: space-between; padding: 0 7.1%; border-bottom: 1px solid rgba(255,255,255,.1); }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 19px; font-weight: 900; letter-spacing: .04em; }
+.brand-mark { display: grid; width: 30px; height: 30px; place-items: center; transform: skew(-10deg); background: var(--gold); color: var(--navy); font-size: 21px; }
+.brand-light { color: var(--blue-bright); }
+.primary-nav { display: flex; align-items: center; gap: 39px; color: #d3dced; font-size: 12px; font-weight: 600; }
+.primary-nav a:not(.nav-cta):hover, .text-link:hover { color: var(--gold); }
+.nav-cta { padding: 12px 16px; border: 1px solid rgba(255,255,255,.3); color: white; }
+.nav-cta span { padding-left: 12px; color: var(--gold); }
+.menu-toggle { display: none; }
+.hero { position: relative; min-height: 700px; height: min(850px, 100svh); overflow: hidden; padding: 82px 7.1% 0; background: radial-gradient(ellipse at 74% 40%, #103e83 0, #0a2350 27%, transparent 58%), linear-gradient(110deg, #071226 25%, #091a38 72%, #0c2550); }
+.hero-grid { position: absolute; inset: 0; opacity: .14; background-image: linear-gradient(rgba(180,205,255,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(180,205,255,.25) 1px, transparent 1px); background-size: 65px 65px; mask-image: linear-gradient(90deg, transparent 10%, black 70%); }
+.hero-content { position: relative; z-index: 2; width: 51%; max-width: 640px; padding-top: clamp(90px, 12vh, 132px); }
+.eyebrow, .section-kicker, .chapter-kicker, .idw-label, .hero-note, .hero-bottom, .art-caption, .chapter-art-label, .comic-panel-top, .comic-panel-bottom, .card-number, .card-accent, .arc-issues, .arc-note, .site-footer { font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.eyebrow { display: flex; align-items: center; gap: 11px; color: var(--gold); }
+.eyebrow-line { display: inline-block; width: 29px; height: 1px; background: var(--gold); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, .chapter-copy h3, .story-card h3 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; }
+h1 { margin: 23px 0 17px; font-size: clamp(76px, 10.1vw, 144px); line-height: .78; letter-spacing: -.025em; }
+h1 > span { color: var(--blue-bright); }
+.hero-copy { max-width: 408px; margin-bottom: 26px; color: #b7c4d9; font-size: 14px; line-height: 1.8; }
+.hero-actions { display: flex; align-items: center; gap: 25px; }
+.button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 27px; padding: 0 19px; font-size: 11px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
+.button:hover { transform: translateY(-2px); }
+.button-primary { background: var(--gold); color: var(--navy); }
+.button-primary:hover { background: #ffd76f; }
+.text-link { font-size: 11px; font-weight: 700; }
+.text-link span { padding-left: 8px; color: var(--gold); }
+.hero-note { display: flex; align-items: center; gap: 9px; margin-top: 60px; color: #a4b1c8; font-size: 9px; letter-spacing: .1em; }
+.note-dot, .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.hero-art { position: absolute; top: 9%; right: 4%; width: 52%; height: 78%; }
+.hero-disc { position: absolute; top: 10%; right: 7%; width: min(46vw, 550px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 36%, rgba(59,163,255,.65), rgba(15,77,174,.22) 46%, transparent 70%); filter: blur(2px); }
+.hero-orbit { position: absolute; z-index: 1; border: 1px solid rgba(92,173,255,.23); border-radius: 50%; transform: rotate(-24deg); }
+.orbit-one { top: 14%; right: -9%; width: 63%; height: 65%; }
+.orbit-two { top: 21%; right: -4%; width: 57%; height: 55%; border-style: dashed; opacity: .65; }
+.hero-ring { position: absolute; top: 26%; right: 26%; display: grid; width: clamp(180px, 23vw, 330px); aspect-ratio: 1; place-items: center; border: 16px solid #ffc545; border-radius: 50%; box-shadow: inset 0 0 18px rgba(255,255,255,.7), 0 0 34px rgba(255,197,69,.25), 0 0 0 8px rgba(255,197,69,.12); transform: rotateX(63deg) rotateZ(-24deg); }
+.hero-ring span { width: 66%; height: 66%; border: 2px solid rgba(255,255,255,.28); border-radius: 50%; }
+.speed-streak { position: absolute; z-index: 2; height: 2px; background: linear-gradient(90deg, transparent, #63bcff, transparent); transform: rotate(-25deg); }
+.streak-a { top: 36%; left: 7%; width: 86%; }
+.streak-b { top: 54%; left: 0; width: 72%; opacity: .7; }
+.streak-c { top: 67%; left: 19%; width: 79%; opacity: .45; }
+.art-caption { position: absolute; right: 8%; bottom: 8%; color: #abbad0; font-size: 9px; }
+.art-caption span { padding-right: 10px; color: var(--gold); }
+.hero-bottom { position: absolute; right: 7.1%; bottom: 0; left: 7.1%; display: flex; height: 56px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.16); color: #8290a9; font-size: 8px; letter-spacing: .14em; }
+.hero-bottom a { color: #d1d9e8; }
+.hero-bottom a span { padding-left: 8px; color: var(--gold); }
+.section-wrap { width: min(1100px, 85.8%); margin: 0 auto; }
+.intro { padding-top: 112px; padding-bottom: 92px; }
+.section-kicker { color: #8c9ab1; font-size: 9px; }
+.section-kicker span { padding-right: 13px; color: var(--gold); }
+.intro-layout, .timeline-heading, .cards-heading, .arcs-heading, .about-layout { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; }
+.intro-layout { margin-top: 30px; }
+h2 { margin: 0; font-size: clamp(48px, 6.1vw, 78px); line-height: .86; letter-spacing: -.01em; }
+h2 span { color: var(--blue-bright); }
+.intro-copy { width: 43%; max-width: 440px; padding-bottom: 2px; color: #aab7ca; font-size: 12px; line-height: 1.9; }
+.intro-copy p { margin-bottom: 14px; }
+.timeline-section { padding: 82px 0 59px; background: #0b1930; }
+.timeline-heading { align-items: flex-end; margin-bottom: 38px; }
+.timeline-heading h2, .cards-heading h2, .arcs-heading h2 { margin-top: 21px; }
+.timeline-hint, .cards-heading > p, .arcs-heading > p { max-width: 255px; margin-bottom: 3px; color: #9eabc0; font-size: 11px; line-height: 1.8; }
+.chapter-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+.chapter-tab { position: relative; padding: 0 9px 16px; border: 0; background: transparent; color: #7e8da5; cursor: pointer; text-align: left; font-size: 10px; font-weight: 700; transition: color .2s ease; }
+.chapter-tab span { display: block; margin-bottom: 9px; color: #5d6b82; font-family: var(--font-display); font-size: 17px; }
+.chapter-tab::after { position: absolute; right: 100%; bottom: -1px; left: 0; height: 2px; background: var(--gold); content: ""; transition: right .2s ease; }
+.chapter-tab.is-active { color: white; }
+.chapter-tab.is-active span { color: var(--gold); }
+.chapter-tab.is-active::after { right: 0; }
+.chapter-tab:focus-visible, a:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.chapter-card { display: grid; min-height: 335px; grid-template-columns: 1fr 1.08fr; margin-top: 23px; border: 1px solid rgba(215,228,255,.14); background: #101f38; animation: appear .28s ease both; }
+@keyframes appear { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.chapter-art { position: relative; min-height: 335px; overflow: hidden; background: linear-gradient(155deg, #42a8e7, #1765ac 56%, #154483); }
+.chapter-art::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 38px 38px; content: ""; opacity: .35; }
+.chapter-art-label { position: absolute; z-index: 2; top: 21px; left: 22px; color: rgba(255,255,255,.8); font-size: 9px; }
+.chapter-art-sun { position: absolute; top: 61px; left: 49%; width: 94px; height: 94px; border-radius: 50%; background: #ffc545; box-shadow: 0 0 44px rgba(255,197,69,.4); }
+.chapter-art-ground { position: absolute; right: -10%; bottom: -22%; left: -10%; height: 45%; border-radius: 50% 50% 0 0; background: linear-gradient(#79cb58 0 25%, #b77c39 25% 35%, #e1ae63 35%); }
+.chapter-art-ground::after { position: absolute; top: 35%; right: 0; bottom: 0; left: 0; background: repeating-linear-gradient(45deg, transparent 0 20px, rgba(92,49,26,.17) 20px 24px); content: ""; }
+.chapter-art-ring { position: absolute; z-index: 2; width: 26px; height: 26px; border: 4px solid var(--gold); border-radius: 50%; box-shadow: 0 0 10px rgba(255,197,69,.5); }
+.ring-one { top: 49%; left: 24%; }.ring-two { top: 36%; left: 34%; }
+.chapter-art-palm { position: absolute; z-index: 2; right: 14%; bottom: 24%; color: #287c77; font-size: 85px; transform: rotate(65deg); }
+.chapter-copy { padding: 41px 38px 31px; }
+.chapter-kicker { margin-bottom: 22px; color: #a7b3c5; font-size: 9px; }
+.chapter-kicker .status-dot { margin-right: 7px; background: var(--blue-bright); vertical-align: 1px; }
+.chapter-years { float: right; color: #73839c; }
+.chapter-copy h3 { margin-bottom: 16px; font-size: 35px; line-height: .95; letter-spacing: .01em; }
+.chapter-copy > p:not(.chapter-kicker) { max-width: 470px; margin-bottom: 17px; color: #aab7ca; font-size: 11px; line-height: 1.75; }
+.chapter-games { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.chapter-games span { padding: 6px 8px; border: 1px solid rgba(255,255,255,.16); color: #c3ccda; font-size: 8px; font-weight: 700; letter-spacing: .06em; }
+.chapter-link { color: var(--gold); font-size: 10px; font-weight: 700; }
+.chapter-link span { padding-left: 8px; }
+.timeline-foot { display: flex; justify-content: space-between; margin-top: 18px; color: #718099; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.timeline-foot span:last-child { color: #adb9cb; letter-spacing: .03em; }
+.timeline-foot span span { padding-left: 6px; color: var(--gold); }
+.games-strip { padding-top: 105px; padding-bottom: 112px; }
+.cards-heading { margin-top: 26px; margin-bottom: 35px; }
+.cards-heading > p { margin-bottom: 5px; }
+.story-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.story-card { position: relative; min-height: 280px; overflow: hidden; padding: 22px 23px; }
+.card-blue { background: #123b70; }.card-gold { background: #ba8124; }.card-light { background: #dce5ef; color: var(--navy); }
+.card-number { position: relative; z-index: 1; font-size: 8px; }
+.card-icon { position: absolute; top: 28px; right: 24px; color: rgba(255,255,255,.23); font-size: 40px; }
+.card-light .card-icon { color: rgba(7,18,38,.16); }
+.story-card h3 { position: relative; z-index: 1; margin: 52px 0 11px; font-size: 33px; line-height: .95; }
+.story-card p { position: relative; z-index: 1; max-width: 250px; margin-bottom: 0; color: rgba(255,255,255,.73); font-size: 10px; line-height: 1.65; }
+.card-light p { color: #536176; }
+.card-accent { position: absolute; bottom: 21px; left: 23px; color: rgba(255,255,255,.65); font-size: 8px; }
+.card-light .card-accent { color: #68758a; }
+.mobile-section { padding: 82px 0 88px; background: #0b1930; }
+.mobile-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: 24px 0 29px; }
+.mobile-heading > p { max-width: 370px; margin: 0 0 4px; color: #aab7ca; font-size: 11px; line-height: 1.8; }
+.mobile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mobile-card { min-height: 195px; padding: 19px; border: 1px solid var(--line); background: #101f38; }
+.mobile-card:nth-child(3n + 2) { background: #10366a; }
+.mobile-card h3 { margin: 25px 0 9px; font-family: var(--font-display); font-size: 23px; line-height: 1; text-transform: uppercase; }
+.mobile-card p { margin: 0; color: #aab7ca; font-size: 10px; line-height: 1.75; }
+.mobile-note { margin: 15px 0 0; color: #8290a9; font-size: 9px; line-height: 1.7; }
+.speed-section { padding: 85px 0; background: #0b1930; }
+.speed-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: 24px 0 30px; }
+.speed-heading > p { max-width: 360px; margin: 0 0 4px; color: #aab7ca; font-size: 11px; line-height: 1.8; }
+.speed-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.speed-card { min-height: 205px; padding: 23px; border: 1px solid var(--line); background: #101f38; }
+.speed-card:nth-child(2) { background: #10366a; }
+.speed-card h3 { margin: 25px 0 10px; font-family: var(--font-display); font-size: 27px; text-transform: uppercase; }
+.speed-card p { margin: 0; color: #aab7ca; font-size: 11px; line-height: 1.8; }
+.speed-math { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; margin-top: 14px; padding: 22px 24px; border-left: 3px solid var(--gold); background: #081426; }
+.speed-number { color: var(--gold); font-family: var(--font-display); font-size: clamp(42px, 6vw, 65px); font-weight: 900; line-height: .9; }
+.speed-number small { display: block; margin-top: 9px; color: #aab7ca; font-family: var(--font-body); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.speed-equation { color: #cbd4e2; font-size: 11px; line-height: 1.8; }
+.speed-caveat { margin: 13px 0 0; color: #8290a9; font-size: 9px; line-height: 1.7; }
+.idw-section { position: relative; overflow: hidden; padding: 88px 0 93px; background: #1255cf; }
+.idw-decoration { position: absolute; top: -212px; right: -160px; width: 570px; height: 570px; opacity: .12; }
+.idw-decoration span { position: absolute; inset: 0; border: 2px solid white; border-radius: 50%; }
+.idw-decoration span:nth-child(2) { inset: 45px; }.idw-decoration span:nth-child(3) { inset: 90px; }
+.idw-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 8%; }
+.idw-copy .section-kicker { color: rgba(255,255,255,.7); }
+.idw-copy .section-kicker span { color: var(--gold); }
+.idw-label { margin: 37px 0 13px; color: var(--gold); font-size: 9px; }
+.idw-copy h2 { font-size: clamp(50px, 6vw, 76px); }
+.idw-copy h2 span { color: white; }
+.idw-description { max-width: 480px; margin: 21px 0 0; color: rgba(255,255,255,.8); font-size: 11px; line-height: 1.85; }
+.idw-description + .idw-description { margin-top: 11px; }
+.button-light { margin-top: 25px; background: white; color: #1043a1; }
+.button-light:hover { background: #e9f1ff; }
+.comic-panel { position: relative; min-height: 360px; overflow: hidden; border: 7px solid #071226; background: radial-gradient(circle at 57% 43%, #84d9ff 0 3%, #2272da 4% 29%, #0b3d98 30% 56%, #08265e 57%); box-shadow: 12px 15px 0 rgba(5,22,56,.3); transform: rotate(2deg); }
+.comic-panel::before { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 28px, rgba(255,255,255,.09) 29px 31px); content: ""; }
+.comic-panel-top, .comic-panel-bottom { position: absolute; z-index: 2; right: 0; left: 0; display: flex; justify-content: space-between; padding: 14px 14px 9px; background: #071226; color: white; font-size: 7px; }
+.comic-panel-top { top: 0; }.comic-panel-bottom { bottom: 0; padding: 10px 14px 13px; color: var(--gold); }
+.comic-rings { position: absolute; top: 16%; left: 16%; width: 70%; height: 68%; transform: rotate(-23deg); }
+.comic-rings i { position: absolute; display: block; width: 195px; height: 195px; border: 9px solid var(--gold); border-radius: 50%; box-shadow: 0 4px 0 #c68217, 0 0 30px rgba(255,197,69,.4); }
+.comic-rings i:nth-child(2) { top: 26px; left: 54px; transform: scale(.7); }
+.comic-rings i:nth-child(3) { top: -15px; left: 116px; transform: scale(.42); }
+.comic-burst { position: absolute; z-index: 1; top: 36%; right: 8%; color: #fff; font-family: var(--font-display); font-size: 45px; font-weight: 900; text-shadow: 4px 4px #f34b4b, -2px -2px var(--gold); transform: rotate(-13deg); }
+.arcs-wrap { position: relative; z-index: 1; margin-top: 120px; }
+.arcs-heading { align-items: flex-end; margin-bottom: 30px; }
+.arcs-heading > p { color: rgba(255,255,255,.74); }
+.arcs-heading .section-kicker { color: rgba(255,255,255,.7); }
+.arcs-heading h2 span { color: var(--gold); }
+.arc-list { border-top: 1px solid rgba(255,255,255,.25); }
+.arc-row { display: grid; min-height: 62px; grid-template-columns: 40px 1.05fr 1fr 100px 20px; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.2); transition: padding .2s ease, background .2s ease; }
+.arc-row:hover { padding-right: 10px; padding-left: 10px; background: rgba(255,255,255,.08); }
+.arc-index { color: var(--gold); font-family: var(--font-display); font-size: 15px; }
+.arc-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+.arc-detail { color: rgba(255,255,255,.72); font-size: 10px; }
+.arc-issues { color: rgba(255,255,255,.57); font-size: 8px; text-align: right; }
+.arc-arrow { color: var(--gold); font-size: 15px; text-align: right; }
+.arc-note { margin: 14px 0 0; color: rgba(255,255,255,.58); font-size: 8px; letter-spacing: .04em; }
+.archie-link { display: inline-block; margin-top: 20px; color: var(--gold); font-size: 10px; font-weight: 700; }
+.archie-link span { padding-left: 8px; }
+.characters-section { padding-top: 100px; padding-bottom: 105px; }
+.characters-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: 25px 0 30px; }
+.characters-heading > p { max-width: 360px; margin: 0 0 4px; color: #aab7ca; font-size: 11px; line-height: 1.8; }
+.character-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+.character-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.character-filter { padding: 9px 12px; border: 1px solid var(--line); background: transparent; color: #aab7ca; cursor: pointer; font-size: 9px; font-weight: 700; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.character-filter:hover, .character-filter[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+.character-search { width: min(230px, 100%); min-height: 35px; padding: 0 11px; border: 1px solid var(--line); border-radius: 0; outline: 0; background: #0c1a31; color: white; font: inherit; font-size: 10px; }
+.character-search:focus { border-color: var(--gold); }
+.character-search::placeholder { color: #8997ae; }
+.character-count { margin: 0 0 12px; color: #7f8da4; font-size: 9px; }
+.character-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.character-card { min-height: 170px; padding: 17px 15px 15px; border: 1px solid var(--line); background: #0c1a31; transition: transform .18s ease, border-color .18s ease; }
+.character-card:hover { transform: translateY(-3px); border-color: rgba(72,168,255,.65); }
+.character-card[hidden] { display: none; }
+.character-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; }
+.character-mark { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(72,168,255,.45); border-radius: 50%; color: var(--blue-bright); font-family: var(--font-display); font-size: 15px; font-weight: 800; }
+.character-type { color: #75839b; font-size: 7px; font-weight: 700; letter-spacing: .1em; text-align: right; }
+.character-card h3 { margin: 0 0 7px; font-family: var(--font-display); font-size: 19px; line-height: 1; }
+.character-card p { margin: 0; color: #9eabc0; font-size: 9px; line-height: 1.65; }
+.about-section { padding-top: 102px; padding-bottom: 105px; }
+.about-layout { align-items: flex-start; margin-top: 29px; }
+.about-copy { max-width: 480px; padding-top: 2px; color: #aab7ca; font-size: 11px; line-height: 1.9; }
+.about-copy p { margin-bottom: 16px; }
+.about-copy .text-link { display: inline-block; margin-top: 3px; color: white; }
+.site-footer { display: flex; min-height: 82px; align-items: center; justify-content: space-between; padding: 12px 7.1%; border-top: 1px solid var(--line); color: #78869d; font-size: 8px; }
+.footer-brand { color: white; font-size: 15px; }
+.footer-brand .brand-mark { width: 25px; height: 25px; font-size: 17px; }
+.site-footer > a:last-child { color: #c5cfdf; }
+.site-footer > a:last-child span { padding-left: 8px; color: var(--gold); }
+
+@media (min-width: 1400px) {
+  .hero { padding-left: max(7.1%, calc((100% - 1240px) / 2)); padding-right: max(7.1%, calc((100% - 1240px) / 2)); }
+}
+@media (max-width: 800px) {
+  .site-header { height: 70px; padding: 0 6%; }
+  .menu-toggle { display: flex; width: 38px; height: 38px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(255,255,255,.25); background: transparent; }
+  .menu-toggle > span:not(.sr-only) { width: 16px; height: 1px; background: white; }
+  .primary-nav { position: absolute; top: 69px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 10px 6% 18px; border-bottom: 1px solid var(--line); background: #09162b; }
+  .primary-nav.is-open { display: flex; flex-direction: column; }
+  .primary-nav a { padding: 14px 0; }
+  .nav-cta { margin-top: 5px; padding: 12px !important; }
+  .hero { min-height: 740px; height: auto; padding: 70px 6% 0; }
+  .hero-content { width: 75%; padding-top: 117px; }
+  .hero-art { top: 13%; right: -17%; width: 70%; opacity: .72; }
+  .hero-ring { top: 22%; right: 23%; }
+  .hero-note { margin-top: 45px; }
+  .hero-bottom { right: 6%; left: 6%; }
+  .section-wrap { width: 88%; }
+  .intro { padding-top: 82px; padding-bottom: 75px; }
+  .intro-layout { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .intro-copy { width: 100%; max-width: 560px; }
+  .timeline-section { padding: 70px 0 50px; }
+  .chapter-copy { padding: 30px 25px; }
+  .chapter-copy h3 { font-size: 30px; }
+  .games-strip { padding-top: 80px; padding-bottom: 82px; }
+  .story-card { padding: 18px; }
+  .story-card h3 { font-size: 27px; }
+  .card-accent { left: 18px; font-size: 7px; }
+  .idw-section { padding-top: 75px; }
+  .idw-layout { grid-template-columns: 1fr .78fr; gap: 5%; }
+  .comic-panel { min-height: 310px; }
+  .comic-rings i { width: 160px; height: 160px; }
+  .arcs-wrap { margin-top: 95px; }
+  .speed-cards { gap: 10px; }
+  .speed-card { padding: 18px; }
+  .speed-card h3 { font-size: 23px; }
+  .mobile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .character-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  html { scroll-padding-top: 72px; }
+  .hero { min-height: 730px; }
+  .hero-content { width: 100%; padding-top: 121px; }
+  h1 { font-size: clamp(76px, 19vw, 108px); }
+  .hero-copy { max-width: 350px; font-size: 12px; }
+  .hero-art { top: 26%; right: -34%; width: 93%; opacity: .44; }
+  .hero-ring { width: 200px; }
+  .hero-note { margin-top: 36px; }
+  .hero-bottom { height: 48px; font-size: 7px; }
+  .hero-bottom span { max-width: 170px; }
+  .section-wrap { width: 88%; }
+  h2 { font-size: 57px; }
+  .timeline-heading, .cards-heading, .arcs-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .timeline-hint, .cards-heading > p, .arcs-heading > p { max-width: 320px; margin: 0; }
+  .chapter-tabs { grid-template-columns: repeat(2, 1fr); row-gap: 13px; }
+  .chapter-tab { min-height: 58px; }
+  .chapter-card { grid-template-columns: 1fr; }
+  .chapter-art { min-height: 225px; }
+  .chapter-art-sun { top: 43px; width: 74px; height: 74px; }
+  .chapter-art-ground { bottom: -27%; height: 60%; }
+  .chapter-copy { padding: 27px 22px; }
+  .timeline-foot { gap: 15px; line-height: 1.6; }
+  .timeline-foot > span:last-child { text-align: right; }
+  .cards-heading { margin-top: 23px; }
+  .story-cards { grid-template-columns: 1fr; gap: 11px; }
+  .story-card { min-height: 245px; padding: 20px 22px; }
+  .story-card h3 { margin-top: 42px; font-size: 32px; }
+  .card-accent { left: 22px; font-size: 8px; }
+  .speed-section { padding: 70px 0; }
+  .speed-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .speed-cards, .speed-math { grid-template-columns: 1fr; }
+  .speed-math { gap: 13px; padding: 19px; }
+  .mobile-section { padding: 70px 0; }
+  .mobile-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .mobile-grid { grid-template-columns: 1fr; }
+  .mobile-card { min-height: 0; }
+  .idw-layout { grid-template-columns: 1fr; gap: 44px; }
+  .idw-label { margin-top: 30px; }
+  .comic-panel { width: 92%; min-height: 310px; justify-self: center; }
+  .arcs-wrap { margin-top: 85px; }
+  .arc-row { min-height: 70px; grid-template-columns: 24px 1fr 18px; gap: 8px; }
+  .arc-title { font-size: 16px; }
+  .arc-detail { grid-column: 2; grid-row: 2; align-self: start; padding-bottom: 11px; font-size: 9px; }
+  .arc-issues { grid-column: 2; grid-row: 1; justify-self: end; padding-right: 3px; }
+  .arc-arrow { grid-column: 3; grid-row: 1; }
+  .arc-index { grid-column: 1; grid-row: 1 / span 2; align-self: start; padding-top: 14px; }
+  .characters-section { padding-top: 78px; padding-bottom: 80px; }
+  .characters-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .character-tools { align-items: stretch; flex-direction: column; }
+  .character-search { width: 100%; }
+  .character-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .character-card { min-height: 164px; padding: 14px 12px; }
+  .character-card h3 { font-size: 17px; }
+  .about-layout { flex-direction: column; gap: 24px; }
+  .about-copy { max-width: 100%; }
+  .site-footer { min-height: 95px; flex-wrap: wrap; gap: 10px; padding: 16px 6%; }
+  .site-footer > span { order: 3; width: 100%; font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Sonic Lore home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SONIC<span class="brand-light">LORE</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Toggle navigation</span>
+        <span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#games">The Games</a>
+        <a href="#mobile">Mobile Games</a>
+        <a href="#idw">IDW Comics</a>
+        <a href="archie.html">Archie Comics</a>
+        <a href="#characters">Characters</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#timeline">Explore the timeline <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="home">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A fan-made story guide</p>
+          <h1>THE WORLD<br>IS <span>ALWAYS</span><br>IN MOTION.</h1>
+          <p class="hero-copy">A guide to the stories, friends, and fast-moving history of Sonic the Hedgehog—from the games that started it all to the world of IDW.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#timeline">Start the journey <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#idw">Jump to IDW <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="note-dot"></span> Two worlds. One legendary hero.</div>
+        </div>
+        <div class="hero-art" aria-label="Abstract blue speed trail and golden ring illustration">
+          <div class="speed-streak streak-a"></div>
+          <div class="speed-streak streak-b"></div>
+          <div class="speed-streak streak-c"></div>
+          <div class="hero-disc"></div>
+          <div class="hero-ring"><span></span></div>
+          <div class="art-caption"><span>01</span> ALWAYS MOVING FORWARD</div>
+        </div>
+        <div class="hero-bottom">
+          <span>SONIC THE HEDGEHOG · STORY FIELD GUIDE</span>
+          <a href="#games">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="intro section-wrap" id="games">
+        <div class="section-kicker"><span>01</span> THE GAMES</div>
+        <div class="intro-layout">
+          <div>
+            <h2>ONE HERO.<br><span>MANY ADVENTURES.</span></h2>
+          </div>
+          <div class="intro-copy">
+            <p>Sonic's story has never stood still. Across decades of adventures, the world's fastest hedgehog has raced from a tiny island to the edge of the universe—and found a reason to keep going every time.</p>
+            <p>Pick a chapter to get the big-picture version. The games shift tone and continuity over time, but the heart stays the same: freedom, friendship, and never giving up.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="timeline-section" id="timeline">
+        <div class="section-wrap">
+          <div class="timeline-heading">
+            <div>
+              <div class="section-kicker"><span>02</span> THE STORY SO FAR</div>
+              <h2>CHOOSE YOUR<br><span>STARTING LINE.</span></h2>
+            </div>
+            <p class="timeline-hint">Select a chapter. Every great story starts somewhere.</p>
+          </div>
+          <div class="chapter-tabs" role="tablist" aria-label="Sonic story chapters">
+            <button class="chapter-tab is-active" id="tab-origins" type="button" role="tab" aria-selected="true" aria-controls="chapter-panel" data-chapter="origins"><span>01</span> The beginnings</button>
+            <button class="chapter-tab" id="tab-adventure" type="button" role="tab" aria-selected="false" aria-controls="chapter-panel" data-chapter="adventure" tabindex="-1"><span>02</span> A wider world</button>
+            <button class="chapter-tab" id="tab-modern" type="button" role="tab" aria-selected="false" aria-controls="chapter-panel" data-chapter="modern" tabindex="-1"><span>03</span> All-out war</button>
+            <button class="chapter-tab" id="tab-frontiers" type="button" role="tab" aria-selected="false" aria-controls="chapter-panel" data-chapter="frontiers" tabindex="-1"><span>04</span> The unknown</button>
+          </div>
+          <article class="chapter-card" id="chapter-panel" role="tabpanel" aria-labelledby="tab-origins" tabindex="0">
+            <div class="chapter-art chapter-art-origins" aria-hidden="true">
+              <span class="chapter-art-label">GREEN HILL ZONE</span>
+              <span class="chapter-art-ring ring-one"></span><span class="chapter-art-ring ring-two"></span>
+              <span class="chapter-art-sun"></span>
+              <span class="chapter-art-ground"></span>
+              <span class="chapter-art-palm">〽</span>
+            </div>
+            <div class="chapter-copy">
+              <p class="chapter-kicker"><span class="status-dot"></span> THE CLASSIC ERA <span class="chapter-years">1991 —</span></p>
+              <h3 id="chapter-title">A little attitude.<br>A whole lot of speed.</h3>
+              <p id="chapter-description">It begins on South Island, where Sonic races to stop Dr. Eggman from turning animals into robots. The early adventures establish the essentials: a free-spirited hero, a brilliant inventor, and a planet worth protecting.</p>
+              <div class="chapter-games" id="chapter-games"><span>SONIC THE HEDGEHOG</span><span>SONIC 2</span><span>SONIC 3 &amp; KNUCKLES</span></div>
+              <a class="chapter-link" href="#idw">See how the story grows <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <div class="timeline-foot"><span>NOT SURE WHERE TO BEGIN?</span><span>Start with the games that made him a legend <span aria-hidden="true">↓</span></span></div>
+        </div>
+      </section>
+
+      <section class="games-strip section-wrap">
+        <div class="section-kicker"><span>03</span> THE BIG PICTURE</div>
+        <div class="cards-heading">
+          <h2>MORE THAN<br><span>JUST A RACE.</span></h2>
+          <p>Each era adds a new layer to Sonic's world. Here are a few of the turning points.</p>
+        </div>
+        <div class="story-cards">
+          <article class="story-card card-blue">
+            <span class="card-number">01 / ROOTS</span>
+            <span class="card-icon" aria-hidden="true">◉</span>
+            <h3>Freedom<br>comes first.</h3>
+            <p>From the first island to the last badnik, Sonic fights for a world where everyone gets to choose their own path.</p>
+            <span class="card-accent">THE CLASSIC GAMES</span>
+          </article>
+          <article class="story-card card-gold">
+            <span class="card-number">02 / FRIENDS</span>
+            <span class="card-icon" aria-hidden="true">✳</span>
+            <h3>Fast is good.<br>Together is better.</h3>
+            <p>Tails, Knuckles, Amy, and the rest of the crew each bring their own strengths—and their own stories.</p>
+            <span class="card-accent">THE TEAM</span>
+          </article>
+          <article class="story-card card-light">
+            <span class="card-number">03 / RIVALS</span>
+            <span class="card-icon" aria-hidden="true">✦</span>
+            <h3>Not every<br>enemy stays one.</h3>
+            <p>Shadow, Metal Sonic, and even Eggman challenge Sonic in very different ways. The best rivalries make everyone grow.</p>
+            <span class="card-accent">THE OTHER SIDE</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="speed-section" id="speed">
+        <div class="section-wrap">
+          <div class="section-kicker"><span>05</span> SPEED CHECK</div>
+          <div class="speed-heading">
+            <h2>FAST, BUT HOW<br><span>FAST?</span></h2>
+            <p>Games and comics show Sonic moving at incredible speeds, but neither gives him one consistent, measured top speed.</p>
+          </div>
+          <div class="speed-cards">
+            <article class="speed-card">
+              <span class="section-kicker">IN THE GAMES</span>
+              <h3>Built around speed.</h3>
+              <p>Gameplay makes velocity part of the experience: momentum, slopes, boosts, and level design all change how fast Sonic feels. Stories and character descriptions often call him supersonic, but the games do not establish one universal speedometer reading.</p>
+            </article>
+            <article class="speed-card">
+              <span class="section-kicker">IN IDW</span>
+              <h3>Same fast hero. No fixed number.</h3>
+              <p>The comics portray Sonic racing across locations, dodging attacks, and reacting quickly under pressure. Panels do not provide calibrated distances and elapsed times, so an exact IDW speed cannot be calculated from the story alone.</p>
+            </article>
+          </div>
+          <div class="speed-math">
+            <div class="speed-number">≈ 1,235 km/h<small>≈ 767 mph · MACH 1 REFERENCE</small></div>
+            <div class="speed-equation"><strong>Transparent benchmark, not an official Sonic stat:</strong><br>At about 20°C near sea level, sound travels roughly 343 m/s.<br>343 m/s × 3.6 = 1,234.8 km/h<br>1,000 m ÷ 343 m/s ≈ 2.92 seconds</div>
+          </div>
+          <p class="speed-caveat">This calculation shows the speed of sound in air—not Sonic's confirmed top speed. “Faster than sound” only means above this benchmark; no reliable game or IDW source gives a single maximum to calculate. Archie Sonic is a separate continuity and is not included in this game/IDW comparison.</p>
+        </div>
+      </section>
+
+      <section class="mobile-section" id="mobile">
+        <div class="section-wrap">
+          <div class="section-kicker"><span>04</span> SONIC ON MOBILE</div>
+          <div class="mobile-heading">
+            <h2>TAKE THE<br><span>BLUE BLUR WITH YOU.</span></h2>
+            <p>Mobile Sonic games range from quick endless runs to full adventures. These highlights show how the series adapts to phones and tablets.</p>
+          </div>
+          <div class="mobile-grid">
+            <article class="mobile-card">
+              <span class="section-kicker">2013 · ENDLESS RUNNER</span>
+              <h3>Sonic Dash</h3>
+              <p>Run through 3D courses, dodge hazards, collect rings, and take on bosses. It focuses on fast repeatable runs rather than a chapter in the main game storyline.</p>
+            </article>
+            <article class="mobile-card">
+              <span class="section-kicker">2015 · SONIC BOOM SPIN-OFF</span>
+              <h3>Sonic Dash 2: Sonic Boom</h3>
+              <p>A team-based runner featuring characters and designs from the Sonic Boom universe. Sonic Boom is its own spin-off setting, separate from the main game continuity.</p>
+            </article>
+            <article class="mobile-card">
+              <span class="section-kicker">2015–2016 · DELISTED GAME</span>
+              <h3>Sonic Runners</h3>
+              <p>A side-scrolling mobile runner with missions and a larger cast. Its online service ended in 2016, making it a notable part of Sonic mobile-game history.</p>
+            </article>
+            <article class="mobile-card">
+              <span class="section-kicker">2017 · COMPETITIVE RUNNER</span>
+              <h3>Sonic Forces: Speed Battle</h3>
+              <p>Race against other players across obstacle-filled tracks, using character abilities and power-ups. Despite the Forces name, it is primarily a competitive mobile spin-off.</p>
+            </article>
+            <article class="mobile-card">
+              <span class="section-kicker">2019 · MOBILE RACING</span>
+              <h3>Sonic Racing</h3>
+              <p>A mobile kart racer starring Sonic characters. Its focus is racing and collecting racers, rather than telling a major story arc.</p>
+            </article>
+            <article class="mobile-card">
+              <span class="section-kicker">2023 · 3D ADVENTURE</span>
+              <h3>Sonic Dream Team</h3>
+              <p>A story-driven 3D platform game released for Apple Arcade. Sonic and friends enter a dream world to stop Eggman's plan, making this one of the more adventure-focused mobile releases.</p>
+            </article>
+          </div>
+          <p class="mobile-note">Release years refer to original launches. Mobile availability can vary by device, region, and publisher support. Most entries here are side experiences, so they are not required to follow the central game or IDW story.</p>
+        </div>
+      </section>
+
+      <section class="idw-section" id="idw">
+        <div class="idw-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="section-wrap idw-layout">
+          <div class="idw-copy">
+            <div class="section-kicker"><span>06</span> THE IDW COMICS</div>
+            <p class="idw-label">AFTER THE GAMES</p>
+            <h2>A NEW WORLD.<br><span>NEW TROUBLE.</span></h2>
+            <p class="idw-description">The IDW comic series picks up after <em>Sonic Forces</em>. The war with Eggman may be over, but rebuilding takes time—and a new threat is already spreading.</p>
+            <p class="idw-description">Sonic meets Tangle, a high-energy lemur with a spring for a tail, and Whisper, a quiet wolf with a complicated past. Together with old friends, they face a danger that changes the rules of the adventure.</p>
+            <a class="button button-light" href="#idw-arcs">Explore the comic arcs <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="comic-panel" aria-label="Illustrated comic book style panel">
+            <div class="comic-panel-top"><span>SONIC THE HEDGEHOG</span><span>IDW · THE NEXT CHAPTER</span></div>
+            <div class="comic-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="comic-burst" aria-hidden="true">ZAP!</div>
+            <div class="comic-panel-bottom"><span>THE WORLD NEEDS A HERO.</span><span>AGAIN.</span></div>
+          </div>
+        </div>
+        <div class="section-wrap arcs-wrap" id="idw-arcs">
+          <div class="arcs-heading">
+            <div><div class="section-kicker"><span>07</span> A COMIC BOOK JOURNEY</div><h2>THE NEXT<br><span>CHAPTERS.</span></h2></div>
+            <p>A spoiler-light guide to the IDW series' early story arcs, in reading order.</p>
+          </div>
+          <div class="arc-list">
+            <article class="arc-row"><span class="arc-index">01</span><span class="arc-title">Fallout!</span><span class="arc-detail">The world after Eggman's war</span><span class="arc-issues">ISSUES 1–4</span><span class="arc-arrow" aria-hidden="true">↗</span></article>
+            <article class="arc-row"><span class="arc-index">02</span><span class="arc-title">The Fate of Dr. Eggman</span><span class="arc-detail">A missing villain. A new mystery.</span><span class="arc-issues">ISSUES 5–8</span><span class="arc-arrow" aria-hidden="true">↗</span></article>
+            <article class="arc-row"><span class="arc-index">03</span><span class="arc-title">Battle for Angel Island</span><span class="arc-detail">An old foe returns to the island</span><span class="arc-issues">ISSUES 9–12</span><span class="arc-arrow" aria-hidden="true">↗</span></article>
+            <article class="arc-row arc-highlight"><span class="arc-index">04</span><span class="arc-title">The Metal Virus Saga</span><span class="arc-detail">A spreading threat puts everyone at risk</span><span class="arc-issues">ISSUES 13–29</span><span class="arc-arrow" aria-hidden="true">↗</span></article>
+            <article class="arc-row"><span class="arc-index">05</span><span class="arc-title">Chao Races &amp; Badnik Bases</span><span class="arc-detail">A breather, with heart and hijinks</span><span class="arc-issues">ISSUES 30–32</span><span class="arc-arrow" aria-hidden="true">↗</span></article>
+            <article class="arc-row"><span class="arc-index">06</span><span class="arc-title">All or Nothing</span><span class="arc-detail">The final showdown of the saga</span><span class="arc-issues">ISSUES 37–40</span><span class="arc-arrow" aria-hidden="true">↗</span></article>
+          </div>
+          <p class="arc-note">Issue ranges refer to the main IDW Sonic the Hedgehog series. Mini-series and side stories fit alongside the main run.</p>
+          <a class="archie-link" href="archie.html">Explore the separate Archie Comics continuity <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="characters-section section-wrap" id="characters">
+        <div class="section-kicker"><span>08</span> THE PEOPLE OF SONIC'S WORLD</div>
+        <div class="characters-heading">
+          <h2>MEET THE<br><span>MAIN CAST.</span></h2>
+          <p>Read who each character is, what they do, and how they fit into Sonic's world. This covers the major recurring game and IDW cast—not every one-off character in the franchise. Filter the roster or search for a name.</p>
+        </div>
+        <div class="character-tools">
+          <div class="character-filters" role="group" aria-label="Filter characters">
+            <button class="character-filter" type="button" data-filter="all" aria-pressed="true">Everyone</button>
+            <button class="character-filter" type="button" data-filter="hero" aria-pressed="false">Heroes</button>
+            <button class="character-filter" type="button" data-filter="friend" aria-pressed="false">Friends</button>
+            <button class="character-filter" type="button" data-filter="rival" aria-pressed="false">Rivals</button>
+            <button class="character-filter" type="button" data-filter="villain" aria-pressed="false">Villains</button>
+            <button class="character-filter" type="button" data-filter="idw" aria-pressed="false">IDW originals</button>
+          </div>
+          <label class="sr-only" for="character-search">Search characters</label>
+          <input class="character-search" id="character-search" type="search" placeholder="Search characters…">
+        </div>
+        <p class="character-count" id="character-count" role="status" aria-live="polite"></p>
+        <div class="character-grid" id="character-grid">
+          <article class="character-card" data-groups="hero"><div class="character-card-top"><span class="character-mark">S</span><span class="character-type">THE HERO</span></div><h3>Sonic the Hedgehog</h3><p>The series' free-spirited hero, known for extraordinary speed and a dislike of injustice. He takes on Eggman's schemes and helps people in danger, usually trusting his instincts over a complicated plan.</p></article>
+          <article class="character-card" data-groups="hero friend"><div class="character-card-top"><span class="character-mark">T</span><span class="character-type">HERO · FRIEND</span></div><h3>Miles “Tails” Prower</h3><p>Sonic's close friend and a gifted inventor whose twin tails let him fly. His engineering skills and growing confidence make him an important partner, not just Sonic's sidekick.</p></article>
+          <article class="character-card" data-groups="hero friend"><div class="character-card-top"><span class="character-mark">K</span><span class="character-type">HERO · FRIEND</span></div><h3>Knuckles the Echidna</h3><p>The strong, headstrong guardian of the Master Emerald on Angel Island. He can glide and dig with his powerful fists, and sometimes clashes with Sonic when his duty comes first.</p></article>
+          <article class="character-card" data-groups="hero friend"><div class="character-card-top"><span class="character-mark">A</span><span class="character-type">HERO · FRIEND</span></div><h3>Amy Rose</h3><p>An optimistic and determined hedgehog who fights with her Piko Piko Hammer. Amy is an independent adventurer, a loyal friend, and a capable member of the team.</p></article>
+          <article class="character-card" data-groups="hero rival"><div class="character-card-top"><span class="character-mark">Sh</span><span class="character-type">HERO · RIVAL</span></div><h3>Shadow the Hedgehog</h3><p>The Ultimate Life Form, created by Professor Gerald Robotnik. His bond with Maria and the truth about his past shape his guarded personality; Chaos Control gives him powerful abilities.</p></article>
+          <article class="character-card" data-groups="friend rival"><div class="character-card-top"><span class="character-mark">R</span><span class="character-type">ALLY · RIVAL</span></div><h3>Rouge the Bat</h3><p>A professional jewel thief and skilled government operative who often works with G.U.N. She is clever, self-assured, and an occasional partner—or competitor—to Knuckles.</p></article>
+          <article class="character-card" data-groups="hero friend"><div class="character-card-top"><span class="character-mark">Si</span><span class="character-type">HERO · FRIEND</span></div><h3>Silver the Hedgehog</h3><p>A well-meaning hedgehog from a troubled future who uses telekinesis to move objects and fight. He travels through time to prevent disasters and learns not to judge people too quickly.</p></article>
+          <article class="character-card" data-groups="hero friend"><div class="character-card-top"><span class="character-mark">B</span><span class="character-type">HERO · FRIEND</span></div><h3>Blaze the Cat</h3><p>A reserved princess from the Sol Dimension who protects the Sol Emeralds. She controls fire and becomes one of Silver's closest friends while learning to trust others.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">C</span><span class="character-type">FRIEND</span></div><h3>Cream &amp; Cheese</h3><p>Cream is a polite young rabbit who travels with her Chao companion, Cheese. Though gentle by nature, she is brave when friends are threatened and can work with Cheese in a fight.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">Bi</span><span class="character-type">FRIEND</span></div><h3>Big the Cat</h3><p>A large, easygoing cat who loves fishing and spending time with Froggy. Big's great strength and calm kindness make him a dependable friend, even if he is not always quick to understand a situation.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">V</span><span class="character-type">CHAOTIX</span></div><h3>Vector the Crocodile</h3><p>The energetic leader of the Chaotix Detective Agency, usually taking jobs with Espio and Charmy. Vector is street-smart, loud, and money-conscious, but he cares deeply about his team.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">E</span><span class="character-type">CHAOTIX</span></div><h3>Espio the Chameleon</h3><p>A disciplined ninja and detective who values focus and stealth. Espio can camouflage himself, making him the quiet, observant counterbalance to Vector and Charmy's energy.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">Ch</span><span class="character-type">CHAOTIX</span></div><h3>Charmy Bee</h3><p>The cheerful, excitable young member of the Chaotix who can fly. His impulsive enthusiasm often creates comic chaos, but he is loyal to his friends and eager to help.</p></article>
+          <article class="character-card" data-groups="hero rival"><div class="character-card-top"><span class="character-mark">J</span><span class="character-type">RIVAL</span></div><h3>Jet the Hawk</h3><p>The proud leader of the Babylon Rogues and Sonic's rival on Extreme Gear. Jet is an expert air-boarder who competes fiercely and takes his crew's reputation seriously.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">W</span><span class="character-type">BABYLON ROGUE</span></div><h3>Wave the Swallow</h3><p>The Babylon Rogues' engineer and mechanic, responsible for tuning their Extreme Gear. Wave is sharp-tongued, technically brilliant, and rarely impressed by Jet's boasting.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">St</span><span class="character-type">BABYLON ROGUE</span></div><h3>Storm the Albatross</h3><p>The Rogues' powerhouse and Jet's loyal teammate. Storm is physically imposing and sometimes impulsive, but dependable when his crew needs him.</p></article>
+          <article class="character-card" data-groups="villain"><div class="character-card-top"><span class="character-mark">E</span><span class="character-type">THE ARCHENEMY</span></div><h3>Dr. Eggman</h3><p>A genius inventor whose ambition is to rule the world and build Eggmanland. He commands robots and machines, repeatedly forcing Sonic and his friends to stop his latest plan.</p></article>
+          <article class="character-card" data-groups="villain rival"><div class="character-card-top"><span class="character-mark">M</span><span class="character-type">RIVAL · VILLAIN</span></div><h3>Metal Sonic</h3><p>Eggman's high-speed robotic copy of Sonic, equipped with advanced weapons and systems. Metal Sonic is more than a machine: he repeatedly seeks to surpass or replace the original.</p></article>
+          <article class="character-card" data-groups="villain"><div class="character-card-top"><span class="character-mark">Sa</span><span class="character-type">EGGMAN EMPIRE</span></div><h3>Sage</h3><p>An advanced artificial intelligence created by Eggman who appears in Sonic Frontiers. She begins by opposing Sonic, but her relationship with Eggman becomes an important emotional part of the story.</p></article>
+          <article class="character-card" data-groups="villain"><div class="character-card-top"><span class="character-mark">Z</span><span class="character-type">THE DEADLY SIX</span></div><h3>Zavok</h3><p>The powerful leader of the Zeti and the Deadly Six. He is a strategic, physically formidable opponent who has led his group into conflict with Sonic and Eggman alike.</p></article>
+          <article class="character-card" data-groups="villain"><div class="character-card-top"><span class="character-mark">I</span><span class="character-type">VILLAIN</span></div><h3>Infinite</h3><p>A mercenary who wields the Phantom Ruby in Sonic Forces, creating convincing distortions and illusions. His need to prove his strength turns him into a dangerous enemy of the Resistance.</p></article>
+          <article class="character-card" data-groups="villain"><div class="character-card-top"><span class="character-mark">Ch</span><span class="character-type">ANCIENT POWER</span></div><h3>Chaos</h3><p>An ancient guardian associated with the Chao and the Master Emerald. After being exposed to the negative energy of the Chaos Emeralds, it becomes a destructive force in Sonic Adventure.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">Ti</span><span class="character-type">ANCIENT GUARDIAN</span></div><h3>Tikal</h3><p>An echidna princess from the ancient past and an ancestor of Knuckles. She opposed her father's violent ambition and tried to protect the Chao and prevent Chaos from being misused.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">Ga</span><span class="character-type">EGGMAN ROBOT</span></div><h3>E-102 Gamma</h3><p>One of Eggman's E-series robots who begins to question his mission after meeting Amy. Gamma turns against his creator and frees the animals trapped inside the robot army.</p></article>
+          <article class="character-card" data-groups="friend"><div class="character-card-top"><span class="character-mark">Ge</span><span class="character-type">GUARDIAN ROBOT</span></div><h3>Gemerl</h3><p>A powerful robot whose origins connect to the Gizoid Emerl. After being rebuilt and reprogrammed, Gemerl becomes a protector and trusted member of Cream's family.</p></article>
+          <article class="character-card" data-groups="rival"><div class="character-card-top"><span class="character-mark">F</span><span class="character-type">RIVAL</span></div><h3>Fang the Hunter</h3><p>A crafty, self-interested treasure hunter who usually follows the money. Fang uses trickery and gadgets to compete with Sonic and pursue valuable prizes.</p></article>
+          <article class="character-card" data-groups="friend idw"><div class="character-card-top"><span class="character-mark">Ta</span><span class="character-type">IDW · FRIEND</span></div><h3>Tangle the Lemur</h3><p>An original IDW character and adventurous member of the Restoration. Her long, prehensile tail works like an extra limb, and her boundless enthusiasm quickly makes her Sonic's friend.</p></article>
+          <article class="character-card" data-groups="friend idw"><div class="character-card-top"><span class="character-mark">Wh</span><span class="character-type">IDW · FRIEND</span></div><h3>Whisper the Wolf</h3><p>An original IDW character and skilled, quiet sharpshooter who fights with a Wispon. She is a survivor of the Diamond Cutters, and her past with the traitor Mimic makes trust difficult.</p></article>
+          <article class="character-card" data-groups="friend idw"><div class="character-card-top"><span class="character-mark">J</span><span class="character-type">IDW · RESTORATION</span></div><h3>Jewel the Beetle</h3><p>An original IDW character who helps run the Restoration, the organization rebuilding communities after Eggman's war. Jewel is a careful planner and a close friend of Tangle.</p></article>
+          <article class="character-card" data-groups="friend idw"><div class="character-card-top"><span class="character-mark">Be</span><span class="character-type">IDW · FRIEND</span></div><h3>Belle the Tinkerer</h3><p>An original IDW character: a wooden puppet built by the mysterious Mr. Tinker. She is kind and mechanically talented, and her search for her creator leads her into the wider conflict.</p></article>
+          <article class="character-card" data-groups="friend idw"><div class="character-card-top"><span class="character-mark">La</span><span class="character-type">IDW · RESTORATION</span></div><h3>Lanolin the Sheep</h3><p>An original IDW character who joins the Restoration after being helped by Sonic. Responsible and determined, she works to become a capable field leader and teammate.</p></article>
+          <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">Su</span><span class="character-type">IDW · RIVAL</span></div><h3>Surge the Tenrec</h3><p>An original IDW antagonist given enhanced speed and electrical powers through Dr. Starline's experiments. Her memories were manipulated, and she is driven to defeat Sonic and take his place.</p></article>
+          <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">Ki</span><span class="character-type">IDW · RIVAL</span></div><h3>Kit the Fennec</h3><p>An original IDW antagonist engineered as Surge's partner. He can control water and create powerful attacks, while his intense dependence on Surge shapes his choices.</p></article>
+          <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">St</span><span class="character-type">IDW · ANTAGONIST</span></div><h3>Dr. Starline</h3><p>An original IDW antagonist and scientist who idolizes Eggman. His attempts to improve on Eggman's plans—including creating Surge and Kit—are driven by ego and a desire to be recognized.</p></article>
+          <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">Mi</span><span class="character-type">IDW · ANTAGONIST</span></div><h3>Mimic the Octopus</h3><p>An original IDW antagonist and former member of the Diamond Cutters. Mimic can disguise himself as other people, using deception and betrayal to get close to his targets.</p></article>
+          <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">R</span><span class="character-type">IDW · TROUBLEMAKERS</span></div><h3>Rough &amp; Tumble</h3><p>Original IDW antagonists and skunk brothers who often work as a pair. They are chaotic, boastful troublemakers whose schemes repeatedly put them in the way of Sonic and the Restoration.</p></article>
+          <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">Cl</span><span class="character-type">IDW · ANTAGONIST</span></div><h3>Clutch the Opossum</h3><p>An original IDW antagonist who uses wealth, influence, and criminal connections to manipulate others. His polished public image hides a calculating approach to gaining power.</p></article>
+        </div>
+      </section>
+
+      <section class="about-section section-wrap" id="about">
+        <div class="section-kicker"><span>09</span> ABOUT THIS GUIDE</div>
+        <div class="about-layout">
+          <h2>MADE FOR<br><span>THE CURIOUS.</span></h2>
+          <div class="about-copy">
+            <p>This is an independent fan-made guide for anyone who wants to explore Sonic's game and comic stories without getting lost in the details. It is not an official chronology—Sonic continuity can be flexible, and the games and comics each have their own point of view.</p>
+            <p>Sonic the Hedgehog and related characters are the property of SEGA. The IDW Sonic comics are published by IDW Publishing. This guide is unofficial and made for fans.</p>
+            <a class="text-link" href="#home">Back to the beginning <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">S</span><span>SONIC<span class="brand-light">LORE</span></span></a>
+      <span>A FAN-MADE FIELD GUIDE · NOT AFFILIATED WITH SEGA OR IDW</span>
+      <a href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a>
+    </footer>
+    <script>
+const chapters = {
+  origins: {
+    label: "THE CLASSIC ERA",
+    years: "1991 —",
+    title: "A little attitude.<br>A whole lot of speed.",
+    description: "It begins on South Island, where Sonic races to stop Dr. Eggman from turning animals into robots. The early adventures establish the essentials: a free-spirited hero, a brilliant inventor, and a planet worth protecting.",
+    games: ["SONIC THE HEDGEHOG", "SONIC 2", "SONIC 3 & KNUCKLES"],
+    art: "chapter-art-origins",
+    artLabel: "GREEN HILL ZONE",
+  },
+  adventure: {
+    label: "THE ADVENTURE ERA",
+    years: "1998 —",
+    title: "A wider world.<br>A bigger team.",
+    description: "Sonic's adventures expand beyond the islands. Ancient powers, new allies, and complicated rivals bring bigger stakes—and show that even the fastest hero needs his friends.",
+    games: ["SONIC ADVENTURE", "SONIC ADVENTURE 2", "SONIC HEROES"],
+    art: "chapter-art-adventure",
+    artLabel: "A WORLD TO EXPLORE",
+  },
+  modern: {
+    label: "THE MODERN ERA",
+    years: "2006 —",
+    title: "When the whole<br>world needs a hero.",
+    description: "The threats get larger, the friendships deeper, and Sonic finds himself facing armies, ancient forces, and threats from other worlds. Through it all, he stays true to himself.",
+    games: ["SONIC COLORS", "SONIC GENERATIONS", "SONIC FORCES"],
+    art: "chapter-art-modern",
+    artLabel: "THE RESISTANCE",
+  },
+  frontiers: {
+    label: "THE FRONTIERS ERA",
+    years: "2022 —",
+    title: "A new island.<br>Old questions.",
+    description: "On the Starfall Islands, Sonic searches for his friends and uncovers traces of an ancient civilization. The quieter, more reflective adventure asks what it means to keep moving forward.",
+    games: ["SONIC FRONTIERS", "THE FINAL HORIZON"],
+    art: "chapter-art-frontiers",
+    artLabel: "THE STARFALL ISLANDS",
+  },
+};
+
+const tabs = [...document.querySelectorAll(".chapter-tab")];
+const panel = document.querySelector("#chapter-panel");
+const title = document.querySelector("#chapter-title");
+const description = document.querySelector("#chapter-description");
+const games = document.querySelector("#chapter-games");
+const chapterKicker = document.querySelector(".chapter-kicker");
+const artwork = document.querySelector(".chapter-art");
+const artworkLabel = document.querySelector(".chapter-art-label");
+
+function selectChapter(tab, moveFocus = false) {
+  const chapter = chapters[tab.dataset.chapter];
+  if (!chapter) return;
+
+  tabs.forEach((item) => {
+    const active = item === tab;
+    item.classList.toggle("is-active", active);
+    item.setAttribute("aria-selected", String(active));
+    item.tabIndex = active ? 0 : -1;
+  });
+
+  panel.setAttribute("aria-labelledby", tab.id);
+  title.innerHTML = chapter.title;
+  description.textContent = chapter.description;
+  chapterKicker.innerHTML = `<span class="status-dot"></span> ${chapter.label} <span class="chapter-years">${chapter.years}</span>`;
+  games.replaceChildren(...chapter.games.map((game) => {
+    const tag = document.createElement("span");
+    tag.textContent = game;
+    return tag;
+  }));
+  artwork.className = `chapter-art ${chapter.art}`;
+  artworkLabel.textContent = chapter.artLabel;
+
+  panel.style.animation = "none";
+  requestAnimationFrame(() => {
+    panel.style.animation = "";
+  });
+  if (moveFocus) tab.focus();
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectChapter(tab));
+  tab.addEventListener("keydown", (event) => {
+    let nextIndex;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % tabs.length;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = tabs.length - 1;
+    if (nextIndex !== undefined) {
+      event.preventDefault();
+      selectChapter(tabs[nextIndex], true);
+    }
+  });
+});
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-nav");
+const characterCards = [...document.querySelectorAll(".character-card")];
+const characterFilters = [...document.querySelectorAll(".character-filter")];
+const characterSearch = document.querySelector("#character-search");
+const characterCount = document.querySelector("#character-count");
+let activeCharacterFilter = "all";
+
+function filterCharacters() {
+  const query = characterSearch.value.trim().toLocaleLowerCase();
+  let visibleCount = 0;
+  characterCards.forEach((card) => {
+    const matchesFilter = activeCharacterFilter === "all" || card.dataset.groups.split(" ").includes(activeCharacterFilter);
+    const matchesSearch = card.textContent.toLocaleLowerCase().includes(query);
+    const isVisible = matchesFilter && matchesSearch;
+    card.hidden = !isVisible;
+    if (isVisible) visibleCount += 1;
+  });
+  characterCount.textContent = `${visibleCount} ${visibleCount === 1 ? "character" : "characters"} shown`;
+}
+
+characterFilters.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeCharacterFilter = button.dataset.filter;
+    characterFilters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+    filterCharacters();
+  });
+});
+characterSearch.addEventListener("input", filterCharacters);
+filterCharacters();
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  navigation.classList.toggle("is-open", !isOpen);
+});
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("is-open");
+  }
+});
+  </script>
+  </body>
+</html>

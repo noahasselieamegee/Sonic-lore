@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071226">
+    <meta name="description" content="A fan-made guide to the separate Archie Sonic the Hedgehog comic continuity and its Freedom Fighters.">
+    <title>Archie Sonic — A Separate Comic Continuity</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --navy: #071226;
+        --blue: #1768f5;
+        --bright: #48a8ff;
+        --gold: #ffc545;
+        --white: #f5f7fb;
+        --muted: #aab7ca;
+        --line: rgba(215,228,255,.15);
+        --display: "Arial Narrow", Impact, sans-serif;
+        --body: Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+      body { margin: 0; background: var(--navy); color: var(--white); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+      .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+      .skip-link:focus { position: fixed; z-index: 4; top: 12px; left: 12px; padding: 12px 16px; background: var(--gold); color: var(--navy); }
+      .header { display: flex; height: 78px; align-items: center; justify-content: space-between; padding: 0 7%; border-bottom: 1px solid var(--line); }
+      .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 18px; font-weight: 900; letter-spacing: .05em; }
+      .brand-mark { display: grid; width: 29px; height: 29px; place-items: center; transform: skew(-10deg); background: var(--gold); color: var(--navy); }
+      .brand span:last-child span { color: var(--bright); }
+      .header-nav { display: flex; gap: 24px; color: #c5cfdf; font-size: 11px; font-weight: 700; }
+      .header-nav a:hover { color: var(--gold); }
+      .hero { position: relative; overflow: hidden; padding: 100px max(7%, calc((100% - 1120px) / 2)) 82px; background: radial-gradient(ellipse at 83% 30%, #174995, transparent 46%), linear-gradient(110deg, #071226 30%, #0c2550); }
+      .hero::after { position: absolute; top: -240px; right: -120px; width: 650px; height: 650px; border: 1px solid rgba(72,168,255,.23); border-radius: 50%; box-shadow: 0 0 0 45px rgba(72,168,255,.04), 0 0 0 90px rgba(72,168,255,.035); content: ""; }
+      .hero-content { position: relative; z-index: 1; max-width: 700px; }
+      .kicker, .section-kicker, .meta, .footer { font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+      .kicker, .section-kicker { color: var(--gold); }
+      h1, h2, h3 { margin-top: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; }
+      h1 { margin: 24px 0 18px; font-size: clamp(66px, 10vw, 130px); line-height: .8; }
+      h1 span, h2 span { color: var(--bright); }
+      .hero-copy { max-width: 560px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+      .notice { position: relative; z-index: 1; display: flex; max-width: 690px; gap: 16px; margin-top: 35px; padding: 19px 21px; border: 1px solid rgba(255,197,69,.45); background: rgba(7,18,38,.68); }
+      .notice-mark { color: var(--gold); font-size: 24px; line-height: 1; }
+      .notice strong { display: block; margin-bottom: 6px; color: var(--gold); font-size: 11px; letter-spacing: .08em; }
+      .notice p { margin: 0; color: #d3dced; font-size: 11px; line-height: 1.7; }
+      .wrap { width: min(1050px, 86%); margin: 0 auto; }
+      .intro { padding-top: 90px; padding-bottom: 75px; }
+      .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 27px; }
+      h2 { margin: 0; font-size: clamp(45px, 6vw, 72px); line-height: .88; }
+      .intro-copy { color: var(--muted); font-size: 12px; line-height: 1.9; }
+      .intro-copy p { margin: 0 0 14px; }
+      .era { padding: 78px 0; background: #0b1930; }
+      .era-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: 24px 0 31px; }
+      .era-heading p { max-width: 350px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+      .era-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .era-card { min-height: 215px; padding: 24px; border: 1px solid var(--line); background: #101f38; }
+      .era-card:nth-child(2) { background: #10366a; }
+      .meta { color: var(--gold); font-size: 8px; }
+      .era-card h3 { margin: 32px 0 10px; font-size: 27px; }
+      .era-card p { max-width: 450px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+      .cast { padding: 88px 0; }
+      .cast-heading { margin: 22px 0 28px; }
+      .cast-heading p { max-width: 480px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+      .cast-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .cast-card { min-height: 145px; padding: 17px; border: 1px solid var(--line); background: #0c1a31; }
+      .cast-card .meta { color: var(--bright); }
+      .cast-card h3 { margin: 19px 0 7px; font-size: 18px; }
+      .cast-card p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+      .continuity { padding: 77px 0; background: #1255cf; }
+      .continuity-grid { display: grid; grid-template-columns: .8fr 1fr; gap: 60px; align-items: start; }
+      .continuity h2 { margin-top: 20px; }
+      .continuity h2 span { color: var(--gold); }
+      .continuity-copy { color: rgba(255,255,255,.84); font-size: 12px; line-height: 1.85; }
+      .continuity-copy p { margin: 0 0 16px; }
+      .continuity-note { padding: 16px; border: 1px solid rgba(255,255,255,.35); font-weight: 700; }
+      .back-link { display: inline-flex; gap: 10px; margin-top: 10px; color: var(--gold); font-size: 11px; font-weight: 700; }
+      .footer { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 15px; padding: 15px 7%; border-top: 1px solid var(--line); color: #8492a8; font-size: 8px; }
+      @media (max-width: 700px) {
+        .header { height: auto; min-height: 70px; padding: 15px 6%; }
+        .header-nav { gap: 13px; font-size: 9px; }
+        .hero { padding: 80px 7% 65px; }
+        .wrap { width: 88%; }
+        .intro-grid, .continuity-grid { grid-template-columns: 1fr; gap: 22px; }
+        .era-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+        .cast-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 420px) {
+        .header { align-items: flex-start; flex-direction: column; gap: 14px; }
+        .header-nav { flex-wrap: wrap; }
+        .era-grid { grid-template-columns: 1fr; }
+        .cast-card { padding: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Sonic Lore home"><span class="brand-mark" aria-hidden="true">S</span><span>SONIC<span>LORE</span></span></a>
+      <nav class="header-nav" aria-label="Page navigation">
+        <a href="index.html">Main lore guide</a>
+        <a href="#story">Archie story</a>
+        <a href="#cast">The cast</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="kicker">A DIFFERENT KIND OF SONIC STORY</p>
+          <h1>SONIC<br><span>BY ARCHIE.</span></h1>
+          <p class="hero-copy">A look at the long-running Archie Comics version of Sonic: a sprawling alternate world of freedom fighters, kingdoms, family histories, and adventures unlike the game timeline.</p>
+        </div>
+        <aside class="notice" aria-label="Canon clarification">
+          <span class="notice-mark" aria-hidden="true">!</span>
+          <div><strong>IMPORTANT: THIS IS NOT GAME CANON.</strong><p>Archie Sonic is its own separate comic-book continuity. Its events and character histories do not take place in the main Sonic game storyline or the IDW comic continuity.</p></div>
+        </aside>
+      </section>
+
+      <section class="intro wrap" id="story">
+        <div class="section-kicker">01 / THE ARCHIE UNIVERSE</div>
+        <div class="intro-grid">
+          <h2>ANOTHER<br><span>WORLD,</span><br>ANOTHER<br>FIGHT.</h2>
+          <div class="intro-copy">
+            <p>Archie's <em>Sonic the Hedgehog</em> comic began in 1993 and ran for more than two decades, ending in 2017. It built a broad alternate setting around Sonic and a team of freedom fighters resisting robotic rule.</p>
+            <p>The series drew from the games, the animated <em>Sonic the Hedgehog</em> television series, and its own original ideas. Over time it developed a large cast, its own kingdoms and history, and long-running storylines.</p>
+            <p>Because the comic accumulated different influences and changed direction over its run, it is best read as its own version of Sonic—not as a missing chapter of the games.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="era" aria-labelledby="era-title">
+        <div class="wrap">
+          <div class="section-kicker">02 / TWO BROAD ERAS</div>
+          <div class="era-heading">
+            <h2 id="era-title">A COMIC THAT<br><span>KEPT CHANGING.</span></h2>
+            <p>One major publishing-era shift reshaped the setting and retold parts of its history. These labels help readers distinguish the broad versions.</p>
+          </div>
+          <div class="era-grid">
+            <article class="era-card">
+              <span class="meta">BEFORE THE RESET</span>
+              <h3>The original continuity</h3>
+              <p>A decades-spanning saga featuring the Freedom Fighters, the Kingdom of Acorn, Mobius, and a deep web of relationships and history.</p>
+            </article>
+            <article class="era-card">
+              <span class="meta">AFTER THE SUPER GENESIS WAVE</span>
+              <h3>A reshaped world</h3>
+              <p>A continuity reset changed the setting and character backstories, creating a more streamlined version while keeping the comic's own identity.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cast wrap" id="cast">
+        <div class="section-kicker">03 / THE FREEDOM FIGHTERS &amp; FRIENDS</div>
+        <div class="cast-heading">
+          <h2>THE ARCHIE<br><span>CREW.</span></h2>
+          <p>Some familiar faces, reimagined for this continuity, alongside characters especially associated with the Archie run.</p>
+        </div>
+        <div class="cast-grid">
+          <article class="cast-card"><span class="meta">THE FREEDOM FIGHTERS</span><h3>Sonic</h3><p>The fast-moving hero at the heart of the resistance against Robotnik.</p></article>
+          <article class="cast-card"><span class="meta">LEADER · FREEDOM FIGHTERS</span><h3>Sally Acorn</h3><p>Princess of the Kingdom of Acorn and a strategic, determined leader.</p></article>
+          <article class="cast-card"><span class="meta">INVENTOR · FREEDOM FIGHTERS</span><h3>Rotor</h3><p>A resourceful mechanic and inventor who supports the team's missions.</p></article>
+          <article class="cast-card"><span class="meta">FREEDOM FIGHTER</span><h3>Antoine</h3><p>A French-accented fighter whose courage and confidence grow over time.</p></article>
+          <article class="cast-card"><span class="meta">FREEDOM FIGHTER</span><h3>Bunnie Rabbot</h3><p>A warm-hearted, powerful freedom fighter with cybernetic limbs in the original continuity.</p></article>
+          <article class="cast-card"><span class="meta">COMPUTER · ALLY</span><h3>Nicole</h3><p>An advanced handheld computer who becomes a trusted friend and key ally.</p></article>
+          <article class="cast-card"><span class="meta">FREEDOM FIGHTER</span><h3>Miles “Tails” Prower</h3><p>Sonic's young friend and a gifted mechanic who supports the freedom fighters.</p></article>
+          <article class="cast-card"><span class="meta">ARCHIE ORIGINAL</span><h3>Dr. Ivo Robotnik</h3><p>The original continuity's ruthless dictator, whose rule drives the freedom fighters' struggle.</p></article>
+          <article class="cast-card"><span class="meta">ARCHIE ORIGINAL</span><h3>Scourge</h3><p>An alternate-universe version of Sonic who becomes a distinctive green antihero and rival.</p></article>
+          <article class="cast-card"><span class="meta">ARCHIE ORIGINAL</span><h3>Geoffrey St. John</h3><p>A skilled spy and freedom fighter whose loyalties and relationships shape major arcs.</p></article>
+          <article class="cast-card"><span class="meta">ARCHIE ORIGINAL</span><h3>Uncle Chuck</h3><p>Sonic's uncle, whose transformation and resistance work give the comic a personal stake.</p></article>
+          <article class="cast-card"><span class="meta">ARCHIE ORIGINAL</span><h3>King Acorn</h3><p>Sally's father and the ruler whose kingdom is central to the original comic's conflict.</p></article>
+        </div>
+      </section>
+
+      <section class="continuity" aria-labelledby="canon-title">
+        <div class="wrap continuity-grid">
+          <div>
+            <div class="section-kicker">04 / CONTINUITY CHECK</div>
+            <h2 id="canon-title">GREAT STORY.<br><span>SEPARATE CANON.</span></h2>
+          </div>
+          <div class="continuity-copy">
+            <p>Archie Sonic is not canon to the mainline Sonic games. It is also separate from the current IDW Sonic comic series, which follows its own continuity and publishing history.</p>
+            <p>There are familiar names and ideas across Sonic media, but shared characters do not make all their stories one timeline. For Archie lore, read Archie; for the game storyline, follow the games.</p>
+            <p class="continuity-note">This page is an unofficial fan guide. Sonic the Hedgehog is owned by SEGA; the Archie comic series was published by Archie Comics.</p>
+            <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to the games &amp; IDW lore guide</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><span>FAN-MADE ARCHIE SONIC GUIDE · NOT AFFILIATED WITH SEGA OR ARCHIE COMICS</span><a href="#main">BACK TO TOP ↑</a></footer>
+  </body>
+</html>
