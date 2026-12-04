@@ -119,6 +119,28 @@ h2 span { color: var(--blue-bright); }
 .timeline-foot { display: flex; justify-content: space-between; margin-top: 18px; color: #718099; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
 .timeline-foot span:last-child { color: #adb9cb; letter-spacing: .03em; }
 .timeline-foot span span { padding-left: 6px; color: var(--gold); }
+.worlds-section { padding: 86px 0 92px; background: #0b1930; }
+.worlds-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: 24px 0 28px; }
+.worlds-heading > p { max-width: 390px; margin: 0 0 4px; color: #aab7ca; font-size: 11px; line-height: 1.8; }
+.world-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.world-card { padding: 24px; border: 1px solid var(--line); background: #101f38; }
+.world-card.classic { border-top: 3px solid var(--gold); }
+.world-card.modern { border-top: 3px solid var(--blue-bright); }
+.world-label { color: var(--gold); font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+.world-card.modern .world-label { color: var(--blue-bright); }
+.world-card h3, .emerald-card h4 { margin: 15px 0 10px; font-family: var(--font-display); font-size: 29px; line-height: 1; text-transform: uppercase; }
+.world-card p, .emerald-card p { margin: 0; color: #aab7ca; font-size: 10px; line-height: 1.8; }
+.world-examples { margin-top: 15px !important; color: #d3dced !important; font-size: 8px !important; font-weight: 700; letter-spacing: .05em; }
+.emerald-heading { margin: 47px 0 20px; }
+.emerald-heading h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 29px; text-transform: uppercase; }
+.emerald-heading p { max-width: 670px; margin: 0; color: #9eabc0; font-size: 10px; line-height: 1.7; }
+.emerald-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.emerald-card { min-height: 190px; padding: 20px; border: 1px solid var(--line); background: #101f38; }
+.emerald-card:nth-child(2) { background: #123b70; }
+.emerald-card:nth-child(3) { background: #10366a; }
+.emerald-card h4 { margin-top: 25px; font-size: 24px; }
+.emerald-card p { color: #c3ccda; }
+.emerald-note { margin: 13px 0 0; color: #8290a9; font-size: 9px; line-height: 1.7; }
 .games-strip { padding-top: 105px; padding-bottom: 112px; }
 .cards-heading { margin-top: 26px; margin-bottom: 35px; }
 .cards-heading > p { margin-bottom: 5px; }
@@ -268,6 +290,7 @@ h2 span { color: var(--blue-bright); }
   .timeline-section { padding: 70px 0 50px; }
   .chapter-copy { padding: 30px 25px; }
   .chapter-copy h3 { font-size: 30px; }
+  .world-pair, .emerald-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .games-strip { padding-top: 80px; padding-bottom: 82px; }
   .story-card { padding: 18px; }
   .story-card h3 { font-size: 27px; }
@@ -296,8 +319,8 @@ h2 span { color: var(--blue-bright); }
   .hero-bottom span { max-width: 170px; }
   .section-wrap { width: 88%; }
   h2 { font-size: 57px; }
-  .timeline-heading, .cards-heading, .arcs-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
-  .timeline-hint, .cards-heading > p, .arcs-heading > p { max-width: 320px; margin: 0; }
+  .timeline-heading, .cards-heading, .arcs-heading, .worlds-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .timeline-hint, .cards-heading > p, .arcs-heading > p, .worlds-heading > p { max-width: 320px; margin: 0; }
   .chapter-tabs { grid-template-columns: repeat(2, 1fr); row-gap: 13px; }
   .chapter-tab { min-height: 58px; }
   .chapter-card { grid-template-columns: 1fr; }
@@ -307,6 +330,9 @@ h2 span { color: var(--blue-bright); }
   .chapter-copy { padding: 27px 22px; }
   .timeline-foot { gap: 15px; line-height: 1.6; }
   .timeline-foot > span:last-child { text-align: right; }
+  .worlds-section { padding: 70px 0; }
+  .world-pair, .emerald-grid { grid-template-columns: 1fr; }
+  .world-card, .emerald-card { padding: 20px; }
   .cards-heading { margin-top: 23px; }
   .story-cards { grid-template-columns: 1fr; gap: 11px; }
   .story-card { min-height: 245px; padding: 20px 22px; }
@@ -408,6 +434,7 @@ h2 span { color: var(--blue-bright); }
           <div class="intro-copy">
             <p>Sonic's story has never stood still. Across decades of adventures, the world's fastest hedgehog has raced from a tiny island to the edge of the universe—and found a reason to keep going every time.</p>
             <p>Pick a chapter to get the big-picture version. The games shift tone and continuity over time, but the heart stays the same: freedom, friendship, and never giving up.</p>
+            <a class="text-link" href="#worlds">Explore the classic and modern worlds <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -447,8 +474,54 @@ h2 span { color: var(--blue-bright); }
         </div>
       </section>
 
+      <section class="worlds-section" id="worlds">
+        <div class="section-wrap">
+          <div class="section-kicker"><span>03</span> CLASSIC &amp; MODERN WORLDS</div>
+          <div class="worlds-heading">
+            <h2>TWO ERAS.<br><span>ONE SONIC LEGACY.</span></h2>
+            <p>This guide separates Classic and Modern to make the stories easier to follow. The games connect them in different ways, so treat this as a helpful guide rather than a perfectly consistent multiverse map.</p>
+          </div>
+          <div class="world-pair">
+            <article class="world-card classic">
+              <span class="world-label">THE CLASSIC WORLD · 2D ROOTS</span>
+              <h3>Where it all began.</h3>
+              <p>Sonic and Tails race across South Island and other zones to stop Eggman trapping animals in machines. These adventures establish the Chaos Emerald hunt, the Master Emerald's importance, and the freedom-at-high-speed spirit of the series. In Sonic Generations, Classic Sonic meets his older counterpart through a time crisis; Sonic Forces instead describes Classic Sonic as coming from another dimension.</p>
+              <p class="world-examples">SONIC 1 · SONIC 2 · SONIC CD · SONIC 3 &amp; KNUCKLES · SONIC MANIA</p>
+            </article>
+            <article class="world-card modern">
+              <span class="world-label">THE MODERN WORLD · EXPANDED ADVENTURES</span>
+              <h3>A wider world to protect.</h3>
+              <p>The 3D adventures broaden the cast, locations, and stakes: ancient civilizations, Shadow, new allies from other dimensions, and threats to the whole planet. Sonic Adventure begins this modern story era, which continues through games such as Sonic Colors, Forces, and Frontiers. Crossovers with Classic Sonic connect the eras, even though the games do not always describe that connection the same way.</p>
+              <p class="world-examples">SONIC ADVENTURE · SONIC ADVENTURE 2 · SONIC HEROES · SONIC COLORS · SONIC FRONTIERS</p>
+            </article>
+          </div>
+          <div class="emerald-heading">
+            <h3>Three emerald sets, three stories.</h3>
+            <p>These gems all hold extraordinary power, but they are not interchangeable. Their origins and effects depend on the game and world they belong to.</p>
+          </div>
+          <div class="emerald-grid">
+            <article class="emerald-card">
+              <span class="world-label">THE MAIN SAGA</span>
+              <h4>Chaos Emeralds</h4>
+              <p>The seven famous emeralds are a powerful energy source. In many games, collecting them lets Sonic—or another eligible character—take a Super form. The Master Emerald is a separate, larger gem that can control or neutralize their power and is guarded by Knuckles.</p>
+            </article>
+            <article class="emerald-card">
+              <span class="world-label">SONIC 3 &amp; KNUCKLES</span>
+              <h4>Super Emeralds</h4>
+              <p>In Sonic 3 &amp; Knuckles, the seven Chaos Emeralds can be enhanced into Super Emeralds in Hidden Palace. Gathering these unlocks higher transformations: Hyper Sonic and Hyper Knuckles, while Tails can reach Super Tails.</p>
+            </article>
+            <article class="emerald-card">
+              <span class="world-label">THE SOL DIMENSION</span>
+              <h4>Sol Emeralds</h4>
+              <p>These seven gems belong to Blaze's home dimension and are its counterpart to the Chaos Emeralds. Blaze protects them, and their power lets her become Burning Blaze. They are a separate set with their own world and lore.</p>
+            </article>
+          </div>
+          <p class="emerald-note">Continuity note: the Master Emerald is not an eighth Chaos Emerald, and the Super and Sol Emeralds are not just alternate names for the Chaos Emeralds.</p>
+        </div>
+      </section>
+
       <section class="games-strip section-wrap">
-        <div class="section-kicker"><span>03</span> THE BIG PICTURE</div>
+        <div class="section-kicker"><span>04</span> THE BIG PICTURE</div>
         <div class="cards-heading">
           <h2>MORE THAN<br><span>JUST A RACE.</span></h2>
           <p>Each era adds a new layer to Sonic's world. Here are a few of the turning points.</p>
@@ -480,7 +553,7 @@ h2 span { color: var(--blue-bright); }
 
       <section class="speed-section" id="speed">
         <div class="section-wrap">
-          <div class="section-kicker"><span>04</span> SPEED CHECK</div>
+          <div class="section-kicker"><span>05</span> SPEED CHECK</div>
           <div class="speed-heading">
             <h2>FAST, BUT HOW<br><span>FAST?</span></h2>
             <p>Games and comics show Sonic moving at incredible speeds, but neither gives him one consistent, measured top speed.</p>
@@ -545,7 +618,7 @@ h2 span { color: var(--blue-bright); }
 
       <section class="mobile-section" id="mobile">
         <div class="section-wrap">
-          <div class="section-kicker"><span>05</span> SONIC ON MOBILE</div>
+          <div class="section-kicker"><span>06</span> SONIC ON MOBILE</div>
           <div class="mobile-heading">
             <h2>TAKE THE<br><span>BLUE BLUR WITH YOU.</span></h2>
             <p>Mobile Sonic games range from quick endless runs to full adventures. These highlights show how the series adapts to phones and tablets.</p>
@@ -590,7 +663,7 @@ h2 span { color: var(--blue-bright); }
         <div class="idw-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="section-wrap idw-layout">
           <div class="idw-copy">
-            <div class="section-kicker"><span>06</span> THE IDW COMICS</div>
+            <div class="section-kicker"><span>07</span> THE IDW COMICS</div>
             <p class="idw-label">AFTER THE GAMES</p>
             <h2>A NEW WORLD.<br><span>NEW TROUBLE.</span></h2>
             <p class="idw-description">The IDW comic series picks up after <em>Sonic Forces</em>. The war with Eggman may be over, but rebuilding takes time—and a new threat is already spreading.</p>
@@ -606,7 +679,7 @@ h2 span { color: var(--blue-bright); }
         </div>
         <div class="section-wrap arcs-wrap" id="idw-arcs">
           <div class="arcs-heading">
-            <div><div class="section-kicker"><span>07</span> A COMIC BOOK JOURNEY</div><h2>THE NEXT<br><span>CHAPTERS.</span></h2></div>
+            <div><div class="section-kicker"><span>08</span> A COMIC BOOK JOURNEY</div><h2>THE NEXT<br><span>CHAPTERS.</span></h2></div>
             <p>A spoiler-light guide to the IDW series' early story arcs, in reading order.</p>
           </div>
           <div class="arc-list">
@@ -623,7 +696,7 @@ h2 span { color: var(--blue-bright); }
       </section>
 
       <section class="characters-section section-wrap" id="characters">
-        <div class="section-kicker"><span>08</span> THE PEOPLE OF SONIC'S WORLD</div>
+        <div class="section-kicker"><span>09</span> THE PEOPLE OF SONIC'S WORLD</div>
         <div class="characters-heading">
           <h2>MEET THE<br><span>MAIN CAST.</span></h2>
           <p>Read who each character is, what they do, and how they fit into Sonic's world. This covers the major recurring game and IDW cast—not every one-off character in the franchise. Filter the roster or search for a name.</p>
@@ -731,7 +804,7 @@ h2 span { color: var(--blue-bright); }
       </section>
 
       <section class="about-section section-wrap" id="about">
-        <div class="section-kicker"><span>09</span> ABOUT THIS GUIDE</div>
+        <div class="section-kicker"><span>10</span> ABOUT THIS GUIDE</div>
         <div class="about-layout">
           <h2>MADE FOR<br><span>THE CURIOUS.</span></h2>
           <div class="about-copy">
