@@ -150,6 +150,18 @@ h2 span { color: var(--blue-bright); }
 .speed-card:nth-child(2) { background: #10366a; }
 .speed-card h3 { margin: 25px 0 10px; font-family: var(--font-display); font-size: 27px; text-transform: uppercase; }
 .speed-card p { margin: 0; color: #aab7ca; font-size: 11px; line-height: 1.8; }
+.speed-evolution { margin-top: 40px; }
+.speed-evolution h3, .character-data-heading h3 { margin: 0 0 9px; font-family: var(--font-display); font-size: 29px; text-transform: uppercase; }
+.speed-evolution > p, .character-data-heading > p { margin: 0 0 16px; color: #9eabc0; font-size: 10px; line-height: 1.7; }
+.speed-table-wrap, .character-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: #081426; }
+.speed-table, .character-data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.speed-table { min-width: 700px; }
+.speed-table th, .speed-table td, .character-data-table th, .character-data-table td { padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.speed-table th, .character-data-table th { color: var(--gold); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+.speed-table td, .character-data-table td { color: #c3ccda; font-size: 9px; line-height: 1.65; }
+.speed-table td:first-child { width: 65px; color: #8290a9; white-space: nowrap; }
+.speed-table td:nth-child(2) { width: 190px; color: white; font-weight: 700; }
+.speed-evolution-note { margin: 10px 0 0; color: #8290a9; font-size: 8px; line-height: 1.7; }
 .speed-math { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: center; margin-top: 14px; padding: 22px 24px; border-left: 3px solid var(--gold); background: #081426; }
 .speed-number { color: var(--gold); font-family: var(--font-display); font-size: clamp(42px, 6vw, 65px); font-weight: 900; line-height: .9; }
 .speed-number small { display: block; margin-top: 9px; color: #aab7ca; font-family: var(--font-body); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
@@ -214,6 +226,13 @@ h2 span { color: var(--blue-bright); }
 .character-type { color: #75839b; font-size: 7px; font-weight: 700; letter-spacing: .1em; text-align: right; }
 .character-card h3 { margin: 0 0 7px; font-family: var(--font-display); font-size: 19px; line-height: 1; }
 .character-card p { margin: 0; color: #9eabc0; font-size: 9px; line-height: 1.65; }
+.character-data-heading { margin: 52px 0 18px; }
+.character-data-table-wrap { max-height: 600px; overflow: auto; border: 1px solid var(--line); background: #0c1a31; }
+.character-data-table { min-width: 800px; }
+.character-data-table th { position: sticky; z-index: 1; top: 0; background: #0c1a31; }
+.character-data-table td:first-child { width: 170px; color: white; font-weight: 700; }
+.character-data-table td:nth-child(2) { width: 300px; }
+.character-data-table tr:last-child td { border-bottom: 0; }
 .about-section { padding-top: 102px; padding-bottom: 105px; }
 .about-layout { align-items: flex-start; margin-top: 29px; }
 .about-copy { max-width: 480px; padding-top: 2px; color: #aab7ca; font-size: 11px; line-height: 1.9; }
@@ -341,6 +360,7 @@ h2 span { color: var(--blue-bright); }
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
         <a href="#games">The Games</a>
+        <a href="#speed">Speed &amp; forms</a>
         <a href="#mobile">Mobile Games</a>
         <a href="#idw">IDW Comics</a>
         <a href="archie.html">Archie Comics</a>
@@ -460,7 +480,7 @@ h2 span { color: var(--blue-bright); }
 
       <section class="speed-section" id="speed">
         <div class="section-wrap">
-          <div class="section-kicker"><span>05</span> SPEED CHECK</div>
+          <div class="section-kicker"><span>04</span> SPEED CHECK</div>
           <div class="speed-heading">
             <h2>FAST, BUT HOW<br><span>FAST?</span></h2>
             <p>Games and comics show Sonic moving at incredible speeds, but neither gives him one consistent, measured top speed.</p>
@@ -477,6 +497,44 @@ h2 span { color: var(--blue-bright); }
               <p>The comics portray Sonic racing across locations, dodging attacks, and reacting quickly under pressure. Panels do not provide calibrated distances and elapsed times, so an exact IDW speed cannot be calculated from the story alone.</p>
             </article>
           </div>
+          <div class="speed-evolution">
+            <h3>Speed through the games</h3>
+            <p>A release-order comparison of the main platform and story adventures. This tracks how each game plays—not a claim that Sonic has a new official top speed in each release.</p>
+            <div class="speed-table-wrap" role="region" aria-label="Sonic game speed evolution table" tabindex="0">
+              <table class="speed-table">
+                <thead><tr><th>Year</th><th>Game</th><th>How speed plays in this game</th></tr></thead>
+                <tbody>
+                  <tr><td>1991</td><td>Sonic the Hedgehog</td><td>Introduces momentum-based 2D running: build speed downhill, learn the route, and use loops and springs to keep moving.</td></tr>
+                  <tr><td>1992</td><td>Sonic the Hedgehog 2</td><td>Expands the fast-flowing stages and adds the Spin Dash, letting Sonic accelerate from a standstill.</td></tr>
+                  <tr><td>1993</td><td>Sonic CD</td><td>Speed and sustained running connect to its past-and-future time-travel mechanic, making route choice part of the pace.</td></tr>
+                  <tr><td>1994</td><td>Sonic 3 &amp; Knuckles</td><td>Refines classic momentum with more varied terrain and character movement: Tails can fly, while Knuckles glides and climbs.</td></tr>
+                  <tr><td>1996</td><td>Sonic 3D Blast</td><td>Shifts to an isometric view and deliberate Flicky collection; careful positioning matters more than long high-speed runs.</td></tr>
+                  <tr><td>1998</td><td>Sonic Adventure</td><td>Moves the series into 3D with momentum, loops, slopes, and purpose-built high-speed sections.</td></tr>
+                  <tr><td>2001</td><td>Sonic Adventure 2</td><td>Builds a more focused 3D speed course around rail grinding, light-speed paths, and rapid obstacle sequences.</td></tr>
+                  <tr><td>2001</td><td>Sonic Advance</td><td>Returns to portable 2D platforming, mixing classic side-scrolling flow with distinct movement for each playable character.</td></tr>
+                  <tr><td>2002</td><td>Sonic Advance 2</td><td>Leans harder into extended high-speed runs and airborne tricks while keeping character-specific controls.</td></tr>
+                  <tr><td>2003</td><td>Sonic Heroes</td><td>Team formations make speed one part of a three-character movement system, alongside flight and power actions.</td></tr>
+                  <tr><td>2004</td><td>Sonic Advance 3</td><td>Pairing characters changes the team's tag actions and how players approach platforming and traversal.</td></tr>
+                  <tr><td>2005</td><td>Shadow the Hedgehog</td><td>Combines running with combat, vehicles, and branching objectives; pure speed is no longer the only focus.</td></tr>
+                  <tr><td>2005</td><td>Sonic Rush</td><td>Brings boost-style speed and aerial tricks to 2D handheld stages, with Blaze adding another movement style.</td></tr>
+                  <tr><td>2006</td><td>Sonic the Hedgehog</td><td>Uses broad 3D spaces and dramatic high-speed set pieces, with different playable characters handling movement in different ways.</td></tr>
+                  <tr><td>2007</td><td>Sonic and the Secret Rings</td><td>Forward motion is largely automatic; steering, upgrades, and motion controls shape the pace rather than free 3D movement.</td></tr>
+                  <tr><td>2007</td><td>Sonic Rush Adventure</td><td>Develops Rush's boost-and-trick format and adds exploration between the fast 2D stages.</td></tr>
+                  <tr><td>2008</td><td>Sonic Unleashed</td><td>Day stages make boosting central to high-speed 3D routes; the Werehog sections trade speed for slower combat and platforming.</td></tr>
+                  <tr><td>2009</td><td>Sonic and the Black Knight</td><td>Combines forward-moving stages with sword combat, so timing attacks matters as much as maintaining speed.</td></tr>
+                  <tr><td>2010</td><td>Sonic the Hedgehog 4: Episode I</td><td>Returns to 2D with modern movement and homing attacks, revisiting familiar side-scrolling ideas.</td></tr>
+                  <tr><td>2010</td><td>Sonic Colors</td><td>Boosting and Wisps offer different ways to cross stages, switch routes, and change movement temporarily.</td></tr>
+                  <tr><td>2011</td><td>Sonic Generations</td><td>Directly contrasts Classic Sonic's momentum-based 2D play with Modern Sonic's boost-driven 3D courses.</td></tr>
+                  <tr><td>2012</td><td>Sonic the Hedgehog 4: Episode II</td><td>Continues the 2D format and adds cooperative tag actions that alter traversal with Tails.</td></tr>
+                  <tr><td>2013</td><td>Sonic Lost World</td><td>Uses parkour-like moves, wall running, and more controlled 3D platforming instead of making boost the whole game.</td></tr>
+                  <tr><td>2017</td><td>Sonic Mania</td><td>Returns to classic momentum and route mastery, adding the Drop Dash and character-specific abilities.</td></tr>
+                  <tr><td>2017</td><td>Sonic Forces</td><td>Pairs boost-based Modern Sonic stages with Classic Sonic's 2D play and a custom Avatar's action-platforming.</td></tr>
+                  <tr><td>2022</td><td>Sonic Frontiers</td><td>Sets boost and traversal in broad open zones, then contrasts them with shorter, more linear Cyberspace stages.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="speed-evolution-note">Scope: major console and handheld platform/adventure releases from Sonic 1 through Frontiers. Racing, sports, party games, remakes, and separate mobile spin-offs are not part of this comparison. None of these entries establishes a consistent official km/h top-speed stat, so the comparison is descriptive.</p>
+          </div>
           <div class="speed-math">
             <div class="speed-number">≈ 1,235 km/h<small>≈ 767 mph · MACH 1 REFERENCE</small></div>
             <div class="speed-equation"><strong>Transparent benchmark, not an official Sonic stat:</strong><br>At about 20°C near sea level, sound travels roughly 343 m/s.<br>343 m/s × 3.6 = 1,234.8 km/h<br>1,000 m ÷ 343 m/s ≈ 2.92 seconds</div>
@@ -487,7 +545,7 @@ h2 span { color: var(--blue-bright); }
 
       <section class="mobile-section" id="mobile">
         <div class="section-wrap">
-          <div class="section-kicker"><span>04</span> SONIC ON MOBILE</div>
+          <div class="section-kicker"><span>05</span> SONIC ON MOBILE</div>
           <div class="mobile-heading">
             <h2>TAKE THE<br><span>BLUE BLUR WITH YOU.</span></h2>
             <p>Mobile Sonic games range from quick endless runs to full adventures. These highlights show how the series adapts to phones and tablets.</p>
@@ -622,6 +680,54 @@ h2 span { color: var(--blue-bright); }
           <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">R</span><span class="character-type">IDW · TROUBLEMAKERS</span></div><h3>Rough &amp; Tumble</h3><p>Original IDW antagonists and skunk brothers who often work as a pair. They are chaotic, boastful troublemakers whose schemes repeatedly put them in the way of Sonic and the Restoration.</p></article>
           <article class="character-card" data-groups="villain idw"><div class="character-card-top"><span class="character-mark">Cl</span><span class="character-type">IDW · ANTAGONIST</span></div><h3>Clutch the Opossum</h3><p>An original IDW antagonist who uses wealth, influence, and criminal connections to manipulate others. His polished public image hides a calculating approach to gaining power.</p></article>
         </div>
+      <div class="character-data-heading" id="character-forms">
+        <h3>Movement &amp; transformations</h3>
+        <p>These are the distinct named forms for the 37 featured characters, with movement notes for everyone else. Most Sonic characters have no official real-world speed number; “fast” here describes abilities and gameplay, not a measured km/h stat. Archie-only forms are listed separately on the <a href="archie.html">Archie Comics page</a>.</p>
+      </div>
+      <div class="character-data-table-wrap" role="region" aria-label="Character movement and transformations" tabindex="0">
+        <table class="character-data-table">
+          <thead><tr><th>Character</th><th>Movement / speed style</th><th>Named forms or transformation notes</th></tr></thead>
+          <tbody>
+            <tr><td>Sonic the Hedgehog</td><td>Supersonic running; movement and boost vary by game.</td><td>Super Sonic; Hyper Sonic; Werehog; Darkspine Sonic; Excalibur Sonic; Super Sonic 2 (cyber-powered form in Frontiers: The Final Horizon).</td></tr>
+            <tr><td>Miles “Tails” Prower</td><td>Runs and flies by spinning his twin tails; also uses aircraft.</td><td>Super Tails (classic games; requires the Super Emeralds in Sonic 3 &amp; Knuckles).</td></tr>
+            <tr><td>Knuckles the Echidna</td><td>Strong runner who can glide, climb, and punch through obstacles.</td><td>Super Knuckles; Hyper Knuckles (Sonic 3 &amp; Knuckles).</td></tr>
+            <tr><td>Amy Rose</td><td>Agile fighter whose hammer extends her reach; no official speed figure.</td><td>Super Amy (Sonic Superstars).</td></tr>
+            <tr><td>Shadow the Hedgehog</td><td>Runs at Sonic-like speeds; Chaos Control can teleport or slow time in some stories.</td><td>Super Shadow; Doom Shadow's temporary Doom powers in Shadow Generations, including Doom Wing.</td></tr>
+            <tr><td>Rouge the Bat</td><td>Flies with her wings and uses acrobatic kicks; no measured top speed.</td><td>No distinct named transformation in the featured game/IDW stories.</td></tr>
+            <tr><td>Silver the Hedgehog</td><td>Psychokinesis lets him hover, fly, and move objects rather than rely on running speed.</td><td>Super Silver.</td></tr>
+            <tr><td>Blaze the Cat</td><td>Fast, agile movement with fire-based attacks; can fly when powered up.</td><td>Burning Blaze (empowered by the Sol Emeralds).</td></tr>
+            <tr><td>Cream &amp; Cheese</td><td>Cream can fly briefly by flapping her ears; Cheese assists in combat.</td><td>No distinct named transformation for either in the featured games/IDW stories.</td></tr>
+            <tr><td>Big the Cat</td><td>Relies on strength and steady movement, not speed abilities.</td><td>No distinct named transformation in the featured game/IDW stories.</td></tr>
+            <tr><td>Vector the Crocodile</td><td>Uses physical strength and stamina; no special speed form.</td><td>No distinct named transformation in the featured game/IDW stories.</td></tr>
+            <tr><td>Espio the Chameleon</td><td>Ninja agility and stealth; camouflage is an ability, not a transformation.</td><td>No distinct named transformation in the featured game/IDW stories.</td></tr>
+            <tr><td>Charmy Bee</td><td>Flies with his wings and darts around quickly.</td><td>No distinct named transformation in the featured game/IDW stories.</td></tr>
+            <tr><td>Jet the Hawk</td><td>Extreme Gear gives him his signature high-speed racing movement.</td><td>No distinct body transformation; Extreme Gear is equipment.</td></tr>
+            <tr><td>Wave the Swallow</td><td>Races on Extreme Gear and engineers the team's boards.</td><td>No distinct body transformation; Extreme Gear is equipment.</td></tr>
+            <tr><td>Storm the Albatross</td><td>Uses Extreme Gear; built more for strength than agility.</td><td>No distinct body transformation; Extreme Gear is equipment.</td></tr>
+            <tr><td>Dr. Eggman</td><td>Relies on vehicles, aircraft, and robotic machines rather than running.</td><td>No personal transformation listed; his Eggman machines are vehicles, not his forms.</td></tr>
+            <tr><td>Metal Sonic</td><td>Purpose-built to match Sonic's speed, with boosters and robotic endurance.</td><td>Neo Metal Sonic; Metal Madness; Metal Overlord (Sonic Heroes).</td></tr>
+            <tr><td>Sage</td><td>Digital AI that appears through cyberspace projections and robotic interfaces.</td><td>No distinct named transformation in Sonic Frontiers.</td></tr>
+            <tr><td>Zavok</td><td>Powerful Zeti fighter; the games give no comparable numerical speed.</td><td>No distinct named transformation in the featured game/IDW stories.</td></tr>
+            <tr><td>Infinite</td><td>Uses the Phantom Ruby to create illusions and distort what opponents perceive.</td><td>Phantom Ruby effects are abilities, not a separate named body form.</td></tr>
+            <tr><td>Chaos</td><td>Fluid, elastic body that changes shape and grows stronger by absorbing energy.</td><td>Chaos 0, Chaos 1, Chaos 2, Chaos 4, Chaos 6, and Perfect Chaos.</td></tr>
+            <tr><td>Tikal</td><td>Appears as a spiritual presence; no speed-based combat ability.</td><td>No distinct named transformation in Sonic Adventure.</td></tr>
+            <tr><td>E-102 Gamma</td><td>Moves as a combat robot and uses built-in weapons; no speed stat is given.</td><td>No distinct named transformation in Sonic Adventure.</td></tr>
+            <tr><td>Gemerl</td><td>Robot with flight and high-powered combat systems.</td><td>Ultimate Gemerl (Sonic Advance 3).</td></tr>
+            <tr><td>Fang the Hunter</td><td>Relies on gadgets, trickery, and vehicles rather than a speed power.</td><td>No distinct named transformation in the featured games.</td></tr>
+            <tr><td>Tangle the Lemur</td><td>Uses her stretchy, prehensile tail to swing, grapple, and launch herself.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Whisper the Wolf</td><td>Uses tactical movement and a Wispon; no super-speed ability is established.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Jewel the Beetle</td><td>No special speed power is established; she works as a Restoration organizer.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Belle the Tinkerer</td><td>Mechanical puppet body; no super-speed ability is established.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Lanolin the Sheep</td><td>Trained field fighter; no special speed power is established.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Surge the Tenrec</td><td>Experimentally enhanced speed and electrical attacks; no official numeric speed.</td><td>Engineered enhancements are her baseline; no separate named form in IDW.</td></tr>
+            <tr><td>Kit the Fennec</td><td>Uses water manipulation and water jets; no official numeric speed.</td><td>Engineered enhancements are his baseline; no separate named form in IDW.</td></tr>
+            <tr><td>Dr. Starline</td><td>Relies on planning, technology, and equipment rather than speed powers.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Mimic the Octopus</td><td>Can physically disguise himself as other characters; no speed value is established.</td><td>Shapeshifting disguises are an ability, not one fixed named form.</td></tr>
+            <tr><td>Rough &amp; Tumble</td><td>Physical brawlers; no special speed ability is established.</td><td>No distinct named transformation in IDW.</td></tr>
+            <tr><td>Clutch the Opossum</td><td>Uses influence and schemes rather than speed powers.</td><td>No distinct named transformation in IDW.</td></tr>
+          </tbody>
+        </table>
+      </div>
       </section>
 
       <section class="about-section section-wrap" id="about">
